@@ -1,0 +1,1590 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amit More | Actor &amp; Filmmaker</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 104px;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 14%), transparent 28%),
+        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 14%), transparent 28%),
+        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 13%), transparent 30%),
+        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 13%), transparent 30%),
+        #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    min-height: 88px;
+    padding: 0 2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: #000;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex: 0 0 auto;
+}
+
+.logo img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    /* 3D effect */
+    border: 2px solid #8b3030;
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.7),
+        0 0 12px rgba(180, 40, 40, 0.4),
+        inset 0 0 5px rgba(255, 255, 255, 0.2);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo img:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 16px rgba(180, 40, 40, 0.5);
+}
+.logo span {
+    color: #e00000;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-left: 12px;
+    white-space: nowrap;
+    cursor: default;
+}
+
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid #572323;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #171313, #0c0b0b);
+    color: #f1eded;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.25px;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
+    transition: background 0.25s ease, border-color 0.25s ease,
+                color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    border-color: #b93838;
+    background: linear-gradient(145deg, #451919, #241010);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgb(145 30 30 / 22%);
+}
+
+nav a:focus-visible {
+    outline: 2px solid #e36b6b;
+    outline-offset: 3px;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100vh - 88px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3%;
+    padding: 56px 4%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 16%), transparent 30%),
+        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 16%), transparent 30%),
+        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 14%), transparent 32%),
+        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 14%), transparent 32%),
+        #000;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 55%;
+    padding-left: 0.5%;
+}
+
+.hero::after,
+.about-section::after,
+.story-placeholder::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgb(255 220 139 / 58%) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgb(231 181 76 / 38%) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgb(255 219 137 / 27%) 0 2px, transparent 4px);
+    background-size: 113px 137px, 179px 151px, 227px 211px;
+    background-position: 12px 25px, 70px 43px, 28px 90px;
+    background-attachment: fixed;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.hero-copy h1 {
+    margin-bottom: 14px;
+    color: #fff;
+    font-size: clamp(48px, 7.5vw, 76px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.hero-founder,
+.hero-description {
+    color: #f1f1f1;
+    font-size: clamp(19px, 2.6vw, 30px);
+    line-height: 1.42;
+    font-weight: 400;
+}
+
+.hero-founder {
+    margin-bottom: 2px;
+}
+
+.hero-founder strong {
+    font-weight: 700;
+}
+
+.hero-portrait-frame {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 49%;
+    width: 49%;
+    height: clamp(320px, 48vw, 445px);
+    overflow: visible;
+    box-shadow: 0 0 16px rgb(213 180 94 / 12%);
+}
+
+.hero-portrait-frame svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.about-section {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 76px);
+    padding: clamp(52px, 8vh, 86px) clamp(24px, 5.5vw, 80px);
+    background:
+        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 15%), transparent 30%),
+        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 15%), transparent 30%),
+        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 13%), transparent 32%),
+        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 13%), transparent 32%),
+        #000;
+    scroll-margin-top: 24px;
+}
+
+.journey-photo-frame {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: min(100%, 410px);
+    height: clamp(340px, 42vw, 540px);
+    overflow: hidden;
+    padding: 5px;
+    background: #000;
+    border: 1px solid #d5b45e;
+    border-radius: 50%;
+    box-shadow: 0 0 16px rgb(213 180 94 / 12%);
+}
+
+.journey-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.journey-frame {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 760px);
+    margin: 0;
+    padding: clamp(46px, 4vw, 60px) clamp(14px, 2vw, 24px) clamp(18px, 2vw, 28px);
+    border: 4px double #a88b49;
+    background: linear-gradient(135deg, rgb(20 19 15 / 70%), rgb(5 5 5 / 92%) 48%, rgb(20 17 11 / 64%));
+    box-shadow: inset 0 0 46px rgb(187 144 54 / 7%), 0 0 34px rgb(0 0 0 / 50%);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.journey-frame::before {
+    content: "❧  ✦  ❧";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 12px;
+    background: #0b0a08;
+    color: #c5a552;
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.journey-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid #a88b49;
+}
+
+.journey-table th,
+.journey-table td {
+    padding: clamp(10px, 1.1vw, 15px) clamp(12px, 1.5vw, 20px);
+    border: 1px solid #a88b49;
+    text-align: left;
+    font-size: clamp(16px, 1.75vw, 23px);
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+.journey-table th {
+    width: 35%; 
+    color: #d0ad55;
+    font-weight: 500;
+}
+ 
+.journey-table th span {
+    display: inline-block;
+    margin-right: 14px;
+    color: #c4a14d;
+    font-family: Georgia, serif;
+    font-size: 0.9em;
+}
+
+.journey-table td {
+    color: #f5f3ef;
+    font-weight: 700;
+    font-size: clamp(16px, 1.8vw, 24px);
+}
+
+.journey-info {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.story-link {
+    display: inline-block;
+    margin: 34px 0 0;
+    padding: 0 2px 8px;
+    border-bottom: 3px solid #858585;
+    color: #858585;
+    font-size: clamp(21px, 2.4vw, 31px);
+    font-style: italic;
+    text-decoration: none;
+    transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.story-link:hover,
+.story-link:focus-visible {
+    color: #d5b45e;
+    border-color: #d5b45e;
+    transform: translateY(-2px);
+}
+
+.story-link:focus-visible {
+    outline: 2px solid #d5b45e;
+    outline-offset: 5px;
+}
+
+.story-placeholder {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: clamp(64px, 10vh, 100px) clamp(28px, 8.5vw, 100px);
+    background-color: #000;
+    background-image:
+        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 15%), transparent 30%),
+        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 15%), transparent 30%),
+        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 13%), transparent 32%),
+        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 13%), transparent 32%);
+    scroll-margin-top: 24px;
+}
+
+.story-placeholder::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 80px;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: 68%;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), /*fade bg of story */
+        url("img/bg-story-blended.jpeg");
+    background-position: center, right center;
+    background-size: cover, contain;
+    background-repeat: no-repeat;
+    background-attachment: fixed;  /*fixed bg img of story section */
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 62%),
+        linear-gradient(to bottom, transparent 0%, #000 8%, #000 100%),
+        linear-gradient(to left, transparent 0%, #000 20%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 62%),
+        linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%),
+        linear-gradient(to left, transparent 0%, #000 20%);
+    mask-composite: intersect;
+    pointer-events: none;
+}
+
+.story-placeholder::after {
+    background-attachment: fixed;
+}
+
+.story-content {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.story-content h2 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: clamp(54px, 8vw, 82px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+.story-rule {
+    position: relative;
+    width: min(100%, 390px);
+    height: 48px;
+    border-top: 7px solid #a6a6a6;
+}
+
+.story-rule::after {
+    content: "";
+    position: absolute;
+    top: 39px;
+    left: 0;
+    width: 50%;
+    border-top: 4px solid #a6a6a6;
+}
+
+.story-content p {
+    margin-top: 12px;
+    color: #f1f1f1;
+    font-size: clamp(16px, 1.8vw, 22px);
+    font-weight: 400;
+    line-height: 1.38;
+    text-shadow: 0 2px 8px rgb(0 0 0 / 45%);
+    width:90%;
+    max-width:none;
+}
+
+.story-return {
+    display: inline-block;
+    margin-top: 28px;
+    color: #c7c7c7;
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    transition: color 180ms ease;
+}
+
+.story-return:hover,
+.story-return:focus-visible {
+    color: #fff;
+}
+
+.achievements-section {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: clamp(64px, 9vh, 96px) clamp(28px, 8.5vw, 100px);
+    background:
+        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 18%), transparent 27%),
+        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 16%), transparent 27%),
+        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 17%), transparent 30%),
+        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 17%), transparent 30%),
+        linear-gradient(180deg, #080807, #020202 48%, #080706);
+    scroll-margin-top: 0;
+}
+
+.achievements-section::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 2% 6%;
+    background: url("img/blur%20logo%20bg.jpeg") center / min(82vw, 1100px) auto no-repeat;
+    opacity: 0.22;
+    filter: blur(8px) brightness(0.48);
+    pointer-events: none;
+}
+
+.awards-list {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1100px);
+    margin: 0 auto;
+}
+
+.achievements-section::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgb(255 220 139 / 75%) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgb(231 181 76 / 48%) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgb(255 219 137 / 36%) 0 2px, transparent 4px);
+    background-size: 113px 137px, 179px 151px, 227px 211px;
+    background-position: 12px 25px, 70px 43px, 28px 90px;
+    background-attachment: fixed;
+    opacity: 0.24;
+    pointer-events: none;
+}
+
+.award-entry {
+    display: grid;
+    grid-template-columns: minmax(210px, 31%) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 64px);
+    padding: clamp(24px, 4vh, 38px) 0;
+}
+
+.award-entry + .award-entry {
+    border-top: 1px solid rgb(213 180 94 / 62%);
+}
+
+.award-image-frame {
+    height: clamp(170px, 21vw, 245px);
+    overflow: hidden;
+    border: 1px solid #b99a4c;
+    border-radius: 8px;
+    background: #090807;
+    box-shadow: 0 8px 28px rgb(0 0 0 / 45%), 0 0 18px rgb(213 180 94 / 10%);
+}
+
+.award-image-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.award-copy h3 {
+    margin-bottom: 18px;
+    color: #fff;
+    font-size: clamp(25px, 3.15vw, 39px);
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.award-details {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #d5b45e;
+    font-size: clamp(15px, 1.55vw, 19px);
+    line-height: 1.5;
+}
+
+.award-details::before,
+.award-details::after {
+    content: "❧";
+    flex: 0 0 auto;
+    color: #c6a34f;
+    font-family: Georgia, serif;
+    font-size: 31px;
+    line-height: 1;
+}
+
+.award-details::after {
+    transform: scaleX(-1);
+}
+
+.work-section {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: clamp(48px, 7vh, 76px) clamp(20px, 6vw, 80px) clamp(64px, 9vh, 96px);
+    background:
+        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 18%), transparent 27%),
+        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 16%), transparent 27%),
+        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 17%), transparent 30%),
+        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 17%), transparent 30%),
+        linear-gradient(180deg, #10100f, #080807 48%, #10100f);
+    scroll-margin-top: 24px;
+}
+
+.work-section::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgb(255 220 139 / 75%) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgb(231 181 76 / 48%) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgb(255 219 137 / 36%) 0 2px, transparent 4px);
+    background-size: 113px 137px, 179px 151px, 227px 211px;
+    background-position: 12px 25px, 70px 43px, 28px 90px;
+    background-attachment: fixed;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.work-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+}
+
+.work-heading {
+    margin-bottom: 28px;
+    color: #d5b45e;
+    text-align: center;
+    font-size: clamp(25px, 3vw, 36px);
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+.work-divider {
+    position: relative;
+    width: min(100%, 350px);
+    height: 20px;
+    margin: -19px auto 28px;
+    border-bottom: 1px solid rgb(213 180 94 / 72%);
+}
+
+.work-divider::after {
+    content: "✦";
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    padding: 0 9px;
+    transform: translateX(-50%);
+    background: #10100f;
+    color: #d5b45e;
+    font-size: 13px;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.work-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #484641;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #20201e, #171716);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 36%);
+}
+
+.work-thumbnail-link {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #68645b;
+    border-radius: 8px;
+    background: #090908;
+}
+
+.work-thumbnail-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 220ms ease, filter 220ms ease;
+}
+
+.work-thumbnail-link:hover img,
+.work-thumbnail-link:focus-visible img {
+    transform: scale(1.025);
+    filter: brightness(1.08);
+}
+
+.work-thumbnail-link:focus-visible {
+    outline: 2px solid #d5b45e;
+    outline-offset: 3px;
+}
+
+.work-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+    color: #c8c5bf;
+    font-size: clamp(13px, 1.35vw, 17px);
+    line-height: 1.4;
+}
+
+.work-title {
+    min-width: 0;
+    color: #f0ede7;
+    font-weight: 700;
+}
+
+.work-dot {
+    color: #d5b45e;
+}
+
+.work-category {
+    white-space: nowrap;
+}
+
+.work-badge {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding: 3px 7px;
+    border: 1px solid #72603a;
+    border-radius: 5px;
+    background: rgb(164 132 61 / 18%);
+    color: #d9c48d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    white-space: nowrap;
+}
+
+.work-episode {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 9px;
+    border: 1px solid #5a4d32;
+    border-radius: 5px;
+    background: rgb(139 108 45 / 12%);
+    color: #d3c39d;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.work-card hr {
+    margin-top: 10px;
+    border: 0;
+    border-top: 1px solid #454440;
+}
+
+.application-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(48px, 8vh, 84px) 20px;
+    background:
+        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 14%), transparent 28%),
+        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 12%), transparent 30%),
+        #050505;
+    scroll-margin-top: 24px;
+}
+
+.contact-section {
+    padding: clamp(48px, 8vw, 96px) 6%;
+    background: #080808;
+    scroll-margin-top: 24px;
+}
+.contact-card {
+    position: relative;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: clamp(32px, 6vw, 76px);
+    overflow: hidden;
+    color: #f5f5f5;
+    text-align: center;
+    border: 1px solid rgb(255 54 65 / 65%);
+    border-radius: 28px;
+    background: radial-gradient(ellipse at 50% 20%, rgb(86 8 12 / 24%), transparent 62%), #090909;
+    box-shadow: 0 0 18px rgb(255 35 48 / 12%), inset 0 0 20px rgb(255 35 48 / 5%);
+}
+.contact-title {
+    margin: 0;
+    color: #ff303c;
+    font-size: clamp(38px, 7vw, 82px);
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-shadow: 0 0 10px rgb(255 35 48 / 80%), 0 0 30px rgb(255 35 48 / 50%);
+}
+.contact-subtitle {
+    margin: clamp(20px, 4vw, 42px) 0 clamp(28px, 5vw, 54px);
+    font-size: clamp(20px, 3.5vw, 38px);
+    line-height: 1.4;
+}
+.contact-divider {
+    height: 1px;
+    margin: 0 0 clamp(26px, 5vw, 52px);
+    border: 0;
+    background: linear-gradient(90deg, transparent, #ff303c 20%, #ff303c 80%, transparent);
+    box-shadow: 0 0 12px #ff303c;
+}
+.contact-links {
+    display: grid;
+    gap: 16px;
+    width: min(100%, 540px);
+    margin: 0 auto;
+}
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 10px 16px;
+    color: #f5f5f5;
+    font-size: clamp(22px, 4vw, 38px);
+    text-align: left;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: background-color .2s ease, transform .2s ease;
+}
+.contact-link:hover, .contact-link:focus-visible {
+    background: rgb(255 48 60 / 9%);
+    transform: translateX(4px);
+    outline: none;
+}
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    color: #ff303c;
+    filter: drop-shadow(0 0 7px rgb(255 35 48 / 80%));
+}
+.contact-sparkle {
+    position: absolute;
+    right: 5%;
+    bottom: 12%;
+    color: #eee;
+    font-size: 34px;
+}
+
+.application-section::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgb(255 220 139 / 58%) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgb(231 181 76 / 38%) 0 1.2px, transparent 2px),
+        radial-gradient(circle, rgb(255 219 137 / 27%) 0 2px, transparent 4px);
+    background-size: 113px 137px, 179px 151px, 227px 211px;
+    background-position: 12px 25px, 70px 43px, 28px 90px;
+    background-attachment: fixed;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.application-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 820px);
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid #5d292d;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgb(20 20 21 / 97%), rgb(11 11 12 / 98%));
+    box-shadow: 0 0 28px rgb(137 20 31 / 12%), 0 18px 48px rgb(0 0 0 / 45%);
+}
+
+.application-heading {
+    padding: clamp(28px, 5vw, 44px) 24px 25px;
+    border-bottom: 1px solid rgb(194 38 54 / 50%);
+    background: radial-gradient(ellipse at 50% 0%, rgb(137 20 31 / 18%), transparent 72%);
+    text-align: center;
+}
+
+.application-heading h2 {
+    color: #f04b5c;
+    font-size: clamp(26px, 5vw, 39px);
+    line-height: 1.15;
+    letter-spacing: 1px;
+    text-shadow: 0 0 18px rgb(237 48 67 / 28%);
+}
+
+.application-heading p {
+    margin-top: 8px;
+    color: #c8c2c3;
+    font-size: clamp(14px, 2.8vw, 20px);
+    letter-spacing: clamp(2px, 0.65vw, 5px);
+}
+
+.application-form {
+    padding: clamp(24px, 5vw, 42px);
+}
+
+.application-field {
+    margin-bottom: 24px;
+}
+
+.application-field > label,
+.application-field legend {
+    display: block;
+    margin-bottom: 9px;
+    color: #f0eded;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.required-mark {
+    color: #ff5263;
+}
+
+.application-form input[type="text"],
+.application-form input[type="tel"],
+.application-form input[type="number"],
+.application-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 13px 16px;
+    border: 1px solid #67353a;
+    border-radius: 9px;
+    outline: none;
+    background: #1a1a1d;
+    color: #f5f2f2;
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.application-form textarea {
+    min-height: 142px;
+    resize: vertical;
+}
+
+.application-form input::placeholder,
+.application-form textarea::placeholder {
+    color: #939093;
+}
+
+.application-form input:focus,
+.application-form textarea:focus {
+    border-color: #e34354;
+    box-shadow: 0 0 0 3px rgb(227 67 84 / 12%), 0 0 16px rgb(227 44 65 / 17%);
+}
+
+.application-form [aria-invalid="true"] {
+    border-color: #ff5263;
+}
+
+.application-field fieldset {
+    min-width: 0;
+    border: 0;
+}
+
+.application-options {
+    display: flex;
+    gap: 25px;
+}
+
+.application-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #e6e1e2;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.application-options input {
+    width: 19px;
+    height: 19px;
+    accent-color: #e34354;
+}
+
+.field-error {
+    display: block;
+    min-height: 0;
+    margin-top: 5px;
+    color: #ff8791;
+    font-size: 13px;
+}
+
+.application-submit {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 62px;
+    margin-top: 4px;
+    border: 1px solid #ff3c50;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #ba1528, #e11d35 50%, #b9152a);
+    color: #fff;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgb(224 27 51 / 27%), inset 0 1px rgb(255 255 255 / 14%);
+    transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.application-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 0 25px rgb(224 27 51 / 40%);
+}
+
+.application-submit:disabled {
+    cursor: wait;
+    opacity: 0.8;
+}
+
+.application-submit.is-success {
+    width: 66px;
+    min-height: 66px;
+    margin-right: auto;
+    margin-left: auto;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    cursor: default;
+    animation: confirmation-pop 420ms ease both;
+}
+
+.application-submit svg {
+    width: 42px;
+    height: 42px;
+    overflow: visible;
+}
+
+.application-submit svg path {
+    fill: none;
+    stroke: #ff354a;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: draw-check 460ms 120ms ease forwards;
+}
+
+.application-status {
+    margin-top: 16px;
+    color: #ff8791;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.application-status:empty {
+    display: none;
+}
+
+.application-status.is-success {
+    color: #f0d58b;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+@keyframes draw-check {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes confirmation-pop {
+    from { transform: scale(0.72); opacity: 0.25; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 22px 6%;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    nav {
+        width: 100%;
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 13px;
+        min-height: 42px;
+        padding: 0 16px;
+    }
+
+    .hero {
+        min-height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 34px;
+        padding: 54px 7% 48px;
+    }
+
+    .hero-copy {
+        flex: auto;
+        padding-left: 0;
+    }
+
+    .hero-copy h1 {
+        font-size: clamp(46px, 12vw, 68px);
+    }
+
+    .hero-founder,
+    .hero-description {
+        font-size: clamp(18px, 5vw, 24px);
+    }
+
+    .hero-portrait-frame {
+        align-self: center;
+        flex: none;
+        width: min(100%, 430px);
+        height: clamp(300px, 90vw, 410px);
+    }
+
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        min-height: auto;
+        padding: 44px 5%;
+    }
+
+    .journey-photo-frame {
+        width: min(100%, 340px);
+        height: clamp(320px, 88vw, 390px);
+    }
+
+    .journey-frame {
+        width: 100%;
+        padding: 58px 10px 14px;
+        border-width: 3px;
+    }
+
+    .journey-table th,
+    .journey-table td {
+        padding: 10px 8px;
+        font-size: clamp(15px, 4.1vw, 20px);
+    }
+
+    .journey-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.journey-table th {
+    width: 35%;
+}
+
+.journey-table td {
+    width: 65%;
+    overflow-wrap: anywhere;
+}
+
+.journey-table th span {
+    margin-right: 5px;
+}
+
+    .story-placeholder {
+        min-height: 100vh;
+        padding: 56px 7% clamp(320px, 92vw, 430px);
+    }
+
+    .story-placeholder::before {
+        inset: auto 0 0;
+        width: 100%;
+        height: clamp(320px, 92vw, 430px);
+        background-position: center, center bottom;
+        -webkit-mask-image:
+            linear-gradient(to right, transparent 0%, #000 24%),
+            linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%),
+            linear-gradient(to left, transparent 0%, #000 24%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+            linear-gradient(to right, transparent 0%, #000 24%),
+            linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%),
+            linear-gradient(to left, transparent 0%, #000 24%);
+        mask-composite: intersect;
+    }
+
+    .story-content {
+        width: 100%;
+    }
+
+    .achievements-section {
+        min-height: 100vh;
+        padding: 56px 7%;
+    }
+
+    html {
+        scroll-padding-top: 205px;
+    }
+
+    .achievements-section::before {
+        inset: 8% 0;
+        background-size: 115vw auto;
+        opacity: 0.2;
+    }
+
+    .award-entry {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 28px 0;
+    }
+
+    .award-image-frame {
+        width: min(100%, 430px);
+        height: clamp(190px, 58vw, 280px);
+    }
+
+    .award-copy h3 {
+        margin-bottom: 12px;
+        font-size: clamp(24px, 7vw, 34px);
+    }
+
+    .award-details {
+        gap: 9px;
+        font-size: clamp(14px, 4vw, 17px);
+    }
+
+    .award-details::before,
+    .award-details::after {
+        font-size: 25px;
+    }
+
+    .work-section {
+        min-height: auto;
+        padding: 48px 6% 60px;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .work-card {
+        padding: 10px;
+    }
+
+    .work-meta {
+        flex-wrap: wrap;
+        font-size: 14px;
+    }
+
+    .work-badge {
+        font-size: 9px;
+    }
+}
+    .application-section {
+        padding: 42px 5% 54px;
+    }
+
+    .application-card {
+        border-radius: 13px;
+    }
+
+    .application-form {
+        padding: 24px 18px;
+    }
+
+    .application-field {
+        margin-bottom: 20px;
+    }
+
+    .application-field > label,
+    .application-field legend {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">
+    <img src="img/channel%20logo.jpeg" alt="Satyakranti Darshan logo">
+    <span>Satyakranti_Darshan</span>
+</div>
+</a>
+    <nav aria-label="Main navigation">
+        <a href="#about">About Me</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#my-work">My Work</a>
+         <a href="#application-form">Application</a>
+        <a href="#contact-information">Contact Information</a>
+    </nav>
+</header>
+<main class="hero" id="home">
+    <section class="hero-copy" aria-label="Introduction">
+        <h1>Amit More</h1>
+        <p class="hero-founder">The Founder of <strong>Satyakranti Dharshan.</strong></p>
+        <p class="hero-description">Believing in converting thoughts into stories - when words fall apart then visuals speaks.</p>
+    </section>
+    <div class="hero-portrait-frame">
+        <svg viewBox="0 0 500 460" preserveAspectRatio="none" role="img" aria-labelledby="portrait-title">
+            <title id="portrait-title">Amit More</title>
+            <defs>
+                <clipPath id="portrait-clip" clipPathUnits="userSpaceOnUse">
+                    <path d="M 18 150 C 22 103, 66 45, 116 22 C 156 4, 189 20, 226 43 C 255 61, 278 63, 310 48 C 355 27, 392 23, 426 40 C 468 61, 491 105, 490 157 C 489 216, 476 280, 454 333 C 430 390, 393 432, 348 445 C 309 456, 270 440, 224 425 C 176 408, 128 382, 88 345 C 50 310, 25 266, 15 220 C 10 194, 11 171, 18 150 Z" />
+                </clipPath>
+            </defs>
+            <image href="img/hero%20image.jpeg" x="0" y="0" width="500" height="460" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" />
+            <path d="M 18 150 C 22 103, 66 45, 116 22 C 156 4, 189 20, 226 43 C 255 61, 278 63, 310 48 C 355 27, 392 23, 426 40 C 468 61, 491 105, 490 157 C 489 216, 476 280, 454 333 C 430 390, 393 432, 348 445 C 309 456, 270 440, 224 425 C 176 408, 128 382, 88 345 C 50 310, 25 266, 15 220 C 10 194, 11 171, 18 150 Z" fill="none" stroke="#050505" stroke-width="8" stroke-linejoin="round" />
+            <path d="M 18 150 C 22 103, 66 45, 116 22 C 156 4, 189 20, 226 43 C 255 61, 278 63, 310 48 C 355 27, 392 23, 426 40 C 468 61, 491 105, 490 157 C 489 216, 476 280, 454 333 C 430 390, 393 432, 348 445 C 309 456, 270 440, 224 425 C 176 408, 128 382, 88 345 C 50 310, 25 266, 15 220 C 10 194, 11 171, 18 150 Z" fill="none" stroke="#d5b45e" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+    </div>
+</main>
+<section class="about-section" id="about" aria-labelledby="journey-title">
+    <div class="journey-photo-frame">
+        <img src="img/my%20jouney%20image.jpeg" alt="Amit More">
+    </div>
+    <div class="journey-info">
+        <div class="journey-frame">
+            <h2 id="journey-title" class="visually-hidden">My Journey</h2>
+            <table class="journey-table">
+                <tbody>
+                    <tr><th scope="row"><span aria-hidden="true">❧</span>Name</th><td>Amit Hanmant More</td></tr>
+                    <tr><th scope="row"><span aria-hidden="true">❧</span>Age</th><td>43</td></tr>
+                    <tr><th scope="row"><span aria-hidden="true">❧</span>Status</th><td>Married</td></tr>
+                    <tr><th scope="row"><span aria-hidden="true">❧</span>Children</th><td>Two daughte rs</td></tr>
+                    <tr><th scope="row"><span aria-hidden="true">❧</span>Birth place</th><td>Solapur</td></tr>
+                    <tr><th scope="row"><span aria-hidden="true">❧</span>Birth date</th><td>23 June 1983</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <a class="story-link" href="#story">STORY......</a>
+    </div>
+</section>
+<section class="story-placeholder" id="story" aria-labelledby="story-title">
+    <div class="story-content">
+        <h2 id="story-title">Story</h2>
+        <div class="story-rule" aria-hidden="true"></div>
+        <p>His professional life has two different dimensions, which he explained beautifully when asked whether his main profession was acting or working in the medical field.
+
+According to him, there are two things: **????????** and **??????**. He explained, "????????" (the means of earning a livelihood to fulfil one's basic needs) is the reason he works in the medical field. It helps him fulfil his responsibilities and take care of necessities such as his house and other expenses. However, **??????** (something in which one's heart and soul are deeply involved) is the film industry. For him, filmmaking is much more than a profession; it is something to which his life and passion are deeply connected.
+
+One of the most distinctive aspects of his creative work is his perspective on women. Although men were considered dominant in the past, his projects and writings portray women as dominant. His belief is that women were, are and will always remain dominant. He explained this through a beautiful example: everything has emerged from the Earth, and the Earth itself is considered a woman, a mother. He believes that there are several examples in nature and society that demonstrate the power and importance of women. This perspective is reflected in the themes and characters of his creative projects.
+
+His connection with the film industry began during childhood. Whenever he watched movies, he noticed that the main characters were always portrayed as powerful and dominant. They faced numerous challenges, participated in difficult situations and games, yet remained strong and never gave up. This portrayal fascinated him, and he gradually developed a desire to become someone like those characters. For him, movies were not just a source of entertainment; they also became a source of संस्कार (values, teachings and life lessons) that motivated him to move forward.
+
+His writing journey began with something deeply personal. He initially started writing letters and poems for his beloved. What began as an expression of affection gradually developed into a passion for writing. Interestingly, when he was in the seventh standard, he wrote a play titled **"Bhitraa Vidhushak."** The play was staged at Bal Gandharva in Pune, where he received appreciation from the renowned actor Dr. Shriram Lagoo. As a gesture of appreciation, Dr. Lagoo gifted him ₹100. Although ₹100 might seem like a small amount today, it was a significant sum at that time. That appreciation became a memorable moment in his early creative journey.
+
+As his interest in acting grew, he decided to join acting classes and attended them for six months. However, he was not completely satisfied with his teacher's teaching methods. To explain his approach towards learning, he drew a comparison with Lord Krishna, who had several gurus but ultimately recognised himself as his own guru. Similarly, he realised that he needed to explore and learn acting in his own way.
+
+He began studying acting independently by watching movies. He expressed this thought through the phrase, **"माझ्यावर संस्कार मोहिनी केले आहे तर माझा गुरु सुद्धा मूवी असणार."** (Since movies have had such a powerful influence on me, movies themselves will be my teachers.)
+
+What makes his learning approach interesting is that he does not limit himself to observing only the lead actors. While audiences generally praise and appreciate the main actors, he pays attention to the supporting and side actors as well. He believes that everyone has something to teach. He carefully observes the performances of actors he admires and learns from the people whose acting he genuinely loves. For him, learning is not restricted to a classroom or a particular teacher; it can happen through observing anyone who performs well.
+
+With time, he developed a desire to write and create his own short film. To turn this dream into reality, he formed a team and began working on his project. Unfortunately, one of the DOPs (Directors of Photography) cheated him, and the money he had invested in the project went to waste. It was a major setback, as all the money he had put into the project was lost.
+
+However, instead of abandoning his team and his passion, he decided to start acting classes. He began teaching acting to the very members who were part of his project. Despite putting in his time and effort, he did not earn even a single rupee from those classes. His intention was to help his team members learn and improve their acting skills rather than earn money from them.
+
+When asked to describe cinema in just one sentence, he gave a very meaningful answer: **"चित्रपट हा एक आरसा आहे."** (A film is a mirror.)
+
+But why does he consider a film a mirror? According to him, cinema can be an individual's mirror, a social mirror or even a national mirror. Whether it is a pornographic film, a social film or a film belonging to another genre, different elements such as love, suspense and emotions find their place within cinema. Every film reflects something, whether it is an individual's thoughts, society's reality or a nation's condition. Even fictional films can act as mirrors of the future by presenting possibilities of what may come.
+
+He further explained this idea through a thought-provoking question: **"तुम्हाला चित्रपट भावतो म्हणजे काय? तुम्हाला मनातले प्रतिबिंब दिसते त्या चित्रपटामध्ये."** (What does it mean when a film touches you? It means you see a reflection of what is inside your own mind in that film.)
+
+This, according to him, is the reason cinema connects with people. They find something familiar in the story, characters or emotions being portrayed. That is why he believes **चित्रपट हा एक आरसा आहे** (a film is a mirror).
+
+His ambitions are not limited to making films or gaining recognition in the industry. He has set a very high goal for himself. He believes that he will not feel completely satisfied until he receives an Oscar award. For him, the Oscar represents a dream and a level of achievement he wishes to reach through his work.
+
+However, the journey towards this dream has not been easy. One of the biggest challenges he continues to face is gaining his family's acceptance of his career in filmmaking, especially because he has been pursuing it without earning money from his projects. This lack of financial stability has also affected his professional opportunities. Producers and sponsors hesitate to trust his team because they have not yet completed any major project. Similarly, attracting good actors to his films has been difficult.
+
+Despite these challenges, his journey has also brought him something worth being proud of. Initially, only one person agreed to join him and work without payment. Gradually, as time passed, more people joined his project. Today, the number has reached **17 people**, all of whom are working with him without expecting payment.
+
+He takes great pride in this progress and, most importantly, in the people who continue to support him despite the uncertainties. Although financial support and recognition are still challenges, the growing number of people standing beside him gives him a reason to keep moving forward.
+
+His journey is therefore not just about becoming an actor, writer or filmmaker. It is about following a passion that began in childhood, learning independently, facing setbacks, teaching others, building a team and continuing to pursue a dream despite the absence of immediate rewards. For him, the film industry is not simply a way to earn a living; it is the **जीविका** in which his heart is deeply involved.</p>
+        <a class="story-return" href="#about">← About Me</a>
+    </div>
+</section>
+<section class="achievements-section" id="achievements" aria-label="Achievements">
+    <div class="awards-list">
+        <article class="award-entry">
+            <div class="award-image-frame"><img src="img/film%20image.jpeg" alt="Film award recognition"></div>
+            <div class="award-copy">
+                <h3>BEST FILM AWARD</h3>
+                <p class="award-details">2026 | Marathi Film Industry Bachao Association</p>
+            </div>
+        </article>
+        <article class="award-entry">
+            <div class="award-image-frame"><img src="img/trophy%20image.jpeg" alt="Trophy for an acting award"></div>
+            <div class="award-copy">
+                <h3>BEST ACTOR AWARD</h3>
+                <p class="award-details">2026 | Marathi Film Industry Bachao Association</p>
+            </div>
+        </article>
+        <article class="award-entry">
+            <div class="award-image-frame"><img src="img/nomination%20image.jpeg" alt="Maharashtra Excellence and Vision Award recognition"></div>
+            <div class="award-copy">
+                <h3>MAHARASHTRA EXCELLENCE AND VISION AWARD - KALA PURASKAR</h3>
+                <p class="award-details">2026 | Sanskriti Foundation, Pandharpur</p>
+            </div>
+        </article>
+    </div>
+</section>
+<section class="work-section" id="my-work" aria-labelledby="work-heading">
+    <div class="work-content">
+        <h2 class="work-heading" id="work-heading">SHORT FILMS &amp; SERIES</h2>
+        <div class="work-divider" aria-hidden="true"></div>
+        <div class="work-grid">
+            <article class="work-card">
+                <a class="work-thumbnail-link" href="https://youtu.be/8T56_Tls9L8?si=9P_Sv2yOYHEP895_" target="_blank" rel="noopener noreferrer" aria-label="Watch पैसा (Paisa) on YouTube">
+                    <img src="img/Paisa%20img.jpeg" alt="Paisa short film thumbnail" loading="lazy">
+                </a>
+                <div class="work-meta"><span class="work-title" lang="mr">Paisa</span><span class="work-category">Short Film</span><span class="work-badge">SHORT FILM</span></div>
+                <p class="work-episode">Part-1 | Total 2 Episodes</p>
+                <hr>
+            </article>
+            <article class="work-card">
+                <a class="work-thumbnail-link" href="https://youtu.be/hMs2r-bPr3s?si=i_zXFo-no3VlgcQE" target="_blank" rel="noopener noreferrer" aria-label="Watch विसर्जन (Visarjan) on YouTube">
+                    <img src="img/Visarjan%20img.jpeg" alt="Visarjan short film thumbnail" loading="lazy">
+                </a>
+                <div class="work-meta"><span class="work-title" lang="mr">Visarjan</span><span class="work-category">Short Film</span><span class="work-badge">SHORT FILM</span></div>
+                <p class="work-episode">Part-1 | Total 2 Episodes</p>
+                <hr>
+            </article>
+            <article class="work-card">
+                <a class="work-thumbnail-link" href="https://youtu.be/oUohNA-9uXw?si=P7EH0ReqGHd5fauv" target="_blank" rel="noopener noreferrer" aria-label="Watch वध रावणाचा (Vadh Ravanacha) on YouTube">
+                    <img src="img/ravan%20img.jpeg" alt="Vadh Ravanacha short film thumbnail" loading="lazy">
+                </a>
+                <div class="work-meta"><span class="work-title" lang="mr">Vadh Ravanacha</span><span class="work-category">Short Film</span><span class="work-badge">SHORT FILM</span></div>
+                <p class="work-episode">Part-1 | Total 2 Episodes</p>
+                <hr>
+            </article>
+            <article class="work-card">
+                <a class="work-thumbnail-link" href="https://youtu.be/ES0OSPprK6Q?si=YSXWXd8JpfF-d5Ok" target="_blank" rel="noopener noreferrer" aria-label="Watch वाटाड्या (Vatadya) on YouTube">
+                    <img src="img/Vatadya%20img.jpeg" alt="Vatadya short film thumbnail" loading="lazy">
+                </a>
+                <div class="work-meta"><span class="work-title" lang="mr">Vatadya</span><span class="work-category">Short Film</span><span class="work-badge">SHORT FILM</span></div>
+                <p class="work-episode">Part-1 | Total 6 Episodes</p>
+                <hr>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="application-section" id="application-form" aria-labelledby="application-title">
+    <div class="application-card">
+        <div class="application-heading">
+            <h2 id="application-title"><span aria-hidden="true">??</span> ACTING CLASSES</h2>
+            <p>REGISTRATION FORM</p>
+        </div>
+        <form class="application-form" id="acting-registration" data-submit-url="https://script.google.com/macros/s/AKfycbzL1ND7hlc7b6H2fUhSjJ840jpdb5vzUkLLs6vemuq7IUk_A5Jrl502XRzcuLq0V9JT/exec" novalidate>
+            <div class="application-field">
+                <label for="applicant-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="applicant-name" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required aria-describedby="name-error">
+                <span class="field-error" id="name-error" aria-live="polite"></span>
+            </div>
+            <div class="application-field">
+                <label for="applicant-mobile">Mobile No. <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="applicant-mobile" name="mobile" type="tel" placeholder="Enter mobile number" autocomplete="tel" inputmode="tel" required aria-describedby="mobile-error">
+                <span class="field-error" id="mobile-error" aria-live="polite"></span>
+            </div>
+            <div class="application-field">
+                <label for="applicant-age">Age <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="applicant-age" name="age" type="number" placeholder="Enter your age" min="1" max="120" step="1" inputmode="numeric" required aria-describedby="age-error">
+                <span class="field-error" id="age-error" aria-live="polite"></span>
+            </div>
+            <div class="application-field">
+                <label for="applicant-city">City <span class="required-mark" aria-hidden="true">*</span></label>
+                <input id="applicant-city" name="city" type="text" placeholder="Enter your city" autocomplete="address-level2" required aria-describedby="city-error">
+                <span class="field-error" id="city-error" aria-live="polite"></span>
+            </div>
+            <div class="application-field">
+                <fieldset aria-describedby="experience-error">
+                    <legend>Have you acted before? <span class="required-mark" aria-hidden="true">*</span></legend>
+                    <div class="application-options">
+                        <label><input type="radio" name="actedBefore" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="actedBefore" value="No" required> No</label>
+                    </div>
+                    <span class="field-error" id="experience-error" aria-live="polite"></span>
+                </fieldset>
+            </div>
+            <div class="application-field">
+                <label for="applicant-notes">Any questions/information you want to share? <span class="required-mark" aria-hidden="true"></span></label>
+                <textarea id="applicant-notes" name="notes" placeholder="Share any previous experience, notes, or questions here..." aria-describedby="notes-error"></textarea>
+                <span class="field-error" id="notes-error" aria-live="polite"></span>
+            </div>
+            <button class="application-submit" type="submit" id="application-submit">SUBMIT</button>
+            <p class="application-status" id="application-status" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
+<section class="contact-section" id="contact-information" aria-labelledby="contact-title">
+    <div class="contact-card">
+        <h2 class="contact-title" id="contact-title">GET IN TOUCH</h2>
+        <p class="contact-subtitle">Know more... Connect through a direct DM.</p>
+        <hr class="contact-divider">
+        <div class="contact-links">
+            <a class="contact-link" href="https://www.facebook.com/share/1EJ4M9yByo/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.2V13H10v8z"/></svg>
+                <span>Facebook</span>
+            </a>
+            <a class="contact-link" href="https://youtube.com/@satyakrantidarshan?si=Z1YMiFkx05dmZZU8" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6z"/></svg>
+                <span>YouTube</span>
+            </a>
+            <a class="contact-link" href="https://www.instagram.com/satyakranti_darshan?hvrq=MXJ4NDNkaG5vaDRobA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+                <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7Zm5 3a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6Zm0 2.2a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Zm5.1-3.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>
+                <span>Instagram</span>
+            </a>
+        </div>
+        <span class="contact-sparkle" aria-hidden="true">?</span>
+    </div>
+</section>
+<script>
+(() => {
+    const form = document.getElementById('acting-registration');
+    const submitButton = document.getElementById('application-submit');
+    const status = document.getElementById('application-status');
+    const phone = document.getElementById('applicant-mobile');
+    const age = document.getElementById('applicant-age');
+    const messages = {
+        'applicant-name': 'Enter your full name.',
+        'applicant-mobile': 'Enter a valid phone number with 10 to 15 digits.',
+        'applicant-age': 'Enter an age from 1 to 120.',
+        'applicant-city': 'Enter your city.',
+        'applicant-notes': 'Please add a note, experience, or question.',
+        experience: 'Choose Yes or No.'
+    };
+
+    const errorFor = (control) => document.getElementById(control.getAttribute('aria-describedby'));
+    const setError = (control, message) => {
+        const output = errorFor(control);
+        if (output) output.textContent = message;
+        if (control.type !== 'radio') control.setAttribute('aria-invalid', message ? 'true' : 'false');
+    };
+
+    const validateContactFields = () => {
+        const digits = phone.value.replace(/\D/g, '');
+        const phoneError = digits.length < 10 || digits.length > 15 ? messages['applicant-mobile'] : '';
+        setError(phone, phoneError);
+        const years = Number(age.value);
+        const ageError = !Number.isInteger(years) || years < 1 || years > 120 ? messages['applicant-age'] : '';
+        setError(age, ageError);
+        return !phoneError && !ageError;
+    };
+
+    form.addEventListener('invalid', (event) => {
+        const control = event.target;
+        if (control.name === 'actedBefore') {
+            document.getElementById('experience-error').textContent = messages.experience;
+            return;
+        }
+        if (messages[control.id]) setError(control, messages[control.id]);
+    }, true);
+
+    form.addEventListener('input', (event) => {
+        const control = event.target;
+        if (control.name === 'actedBefore') {
+            document.getElementById('experience-error').textContent = '';
+            return;
+        }
+        if (messages[control.id] && control.value.trim()) setError(control, '');
+        if (control === phone || control === age) validateContactFields();
+        status.textContent = '';
+        status.classList.remove('is-success');
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        status.textContent = '';
+        if (!validateContactFields()) return;
+
+        const selectedExperience = form.querySelector('input[name="actedBefore"]:checked');
+        document.getElementById('experience-error').textContent = selectedExperience ? '' : messages.experience;
+        if (!form.checkValidity() || !selectedExperience) {
+            form.reportValidity();
+            return;
+        }
+
+        const endpoint = form.dataset.submitUrl.trim();
+        if (!endpoint) {
+            status.textContent = 'Submission is not connected yet. Please contact the website owner to submit your application.';
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'SENDING�';
+        try {
+            const response = await fetch(endpoint, {
+    method: 'POST',
+    body: new URLSearchParams(new FormData(form))
+                                                   });
+
+        if (!response.ok) {
+    throw new Error('The submission service returned an error.');
+}
+
+            submitButton.classList.add('is-success');
+            submitButton.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 25l10 10L39 14" /></svg>';
+            submitButton.setAttribute('aria-label', 'Application submitted successfully');
+            submitButton.disabled = true;
+            status.textContent = 'Application Submitted Successfully!';
+            status.classList.add('is-success');
+            form.querySelectorAll('input, textarea').forEach((control) => { control.disabled = true; });
+        } catch (error) {
+            submitButton.disabled = false;
+            submitButton.textContent = 'SUBMIT';
+            status.textContent = 'We could not submit your application. Please try again.';
+        }
+    });
+})();
+</script>
+</body>
+</html>
