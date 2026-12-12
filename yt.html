@@ -284,10 +284,26 @@ nav a[href="#application-form"]:hover {
 .journey-table td { font: 500 clamp(19px, 1.9vw, 24px)/1.3 var(--sans); color: var(--paper); }
 
 .story-link {
-    display: inline-flex; align-items: center; justify-self: start; align-self: start; transform: translate(-165px); gap: 14px; margin-top: 0; padding: 15px 26px;
-    border: 1px solid var(--gold); color: var(--paper);
-    font: 600 16px/1 var(--ui); letter-spacing: .24em; text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    align-self: start;
+    gap: 14px;
+    transform: translate(-165px);
+    margin-top: 0;
+    padding: 15px 26px;
+    border: 1px solid var(--gold);
+    color: var(--paper);
+    font: 600 16px/1 var(--ui);
+    letter-spacing: .24em;
+    text-decoration: none;
     transition: background .25s ease, color .25s ease;
+    background: transparent;
+appearance: none;
+cursor: pointer;
+}
+.story-placeholder[hidden] {
+    display: none !important;
 }
 .story-link::after { content: "→"; font-size: 20px; letter-spacing: 0; }
 .story-link:hover, .story-link:focus-visible { background: var(--gold); color: #0a0908; }
@@ -606,21 +622,50 @@ nav a[href="#application-form"]:hover {
     .award-entry:nth-child(even) .award-image-frame { order: 0; }
 }
 @media (max-width: 700px) {
-    .about-section { grid-template-columns: 1fr; gap: 28px; }
-    .story-link { justify-self: start; }
+    .about-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .story-link {
+        justify-self: start;
+        transform: none;
+        margin-left: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
 }
+
 @media (max-width: 860px) {
     :root { --header-h: 66px; }
     .logo img { width: 40px; height: 40px; }
     .logo span { font-size: 15px; letter-spacing: .16em; }
     .nav-toggle { display: inline-flex; }
     nav {
-        position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch;
-        gap: 0; padding: 8px var(--gutter) 22px;
-        background: #0a0908; border-bottom: 1px solid var(--line);
-    }
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--gutter) 22px;
+    background: #0a0908;
+    border-bottom: 1px solid var(--line);
+    box-sizing: border-box;
+}
     header.menu-open nav { display: flex; }
-    nav a { padding: 17px 2px; border-bottom: 1px solid var(--line-soft); font-size: 17px; border: 1px solid transparent}
+   nav a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 17px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 17px;
+}
     nav a::after { display: none; }
     nav a[href="#application-form"] { margin: 18px 0 0; text-align: center; }
 }
@@ -643,6 +688,20 @@ nav a[href="#application-form"]:hover {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+@media (max-width: 860px) {
+    nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid var(--line-soft) !important;
+        box-sizing: border-box;
+    }
+
+    nav a[href="#application-form"] {
+        text-align: center;
+        border-bottom: 1px solid var(--line-soft) !important;
+    }
 }
 </style>
 </head>
@@ -695,10 +754,14 @@ nav a[href="#application-form"]:hover {
             </blockquote>
         </div>
     </div>
-    <a class="story-link" href="#story">STORY......</a>
+    <button class="story-link" type="button"
+        aria-expanded="false" aria-controls="story">
+    STORY......
+</button>
 </section>
 <!-- Story section: contains the longer biography and related image. -->
-<section class="story-placeholder" id="story" aria-labelledby="story-title">
+<section class="story-placeholder" id="story"
+         aria-labelledby="story-title" hidden>
     <div class="story-content">
         <div class="story-aside">
             <h2 id="story-title">Story</h2>
@@ -1039,6 +1102,28 @@ For him, cinema is much more than a profession. It is a medium of expression, a 
     header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 })();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const storyButton = document.querySelector(".story-link");
+    const storySection = document.getElementById("story");
+
+    if (!storyButton || !storySection) return;
+
+    storyButton.addEventListener("click", function () {
+        const isOpen = storyButton.getAttribute("aria-expanded") === "true";
+
+        storySection.hidden = isOpen;
+        storyButton.setAttribute("aria-expanded", String(!isOpen));
+
+        if (!isOpen) {
+            storySection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
+});
 </script>
 </body>
 </html>
