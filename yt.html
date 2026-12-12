@@ -4,1354 +4,776 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amit More | Actor &amp; Filmmaker</title>
+<meta name="theme-color" content="#0a0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --bg: #0a0908;
+    --bg-2: #100e0c;
+    --panel: #171310;
+    --paper: #eee5d3;
+    --paper-dim: #c7bcaa;
+    --muted: #978b7b;
+    --gold: #c8964a;
+    --gold-soft: #e1c089;
+    --red: #a8232b;
+    --red-hot: #c92d37;
+    --line: rgb(200 150 74 / 26%);
+    --line-soft: rgb(238 229 211 / 11%);
+    --clap: repeating-linear-gradient(-58deg, #eee5d3 0 22px, #0a0908 22px 44px);
+    --display: "Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif;
+    --ui: "Barlow Condensed", "Arial Narrow", "Noto Sans Devanagari", sans-serif;
+    --sans: "Barlow", "Segoe UI", "Noto Sans Devanagari", system-ui, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Noto Serif Devanagari", serif;
+    --gutter: max(clamp(20px, 5.5vw, 72px), calc((100% - 1200px) / 2));
+    --header-h: 76px;
 }
+
+/* CSS reset: this selector applies to every element and gives layout a consistent starting point. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
-    scroll-padding-top: 104px;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 12px);
+    scrollbar-color: #4a3a24 var(--bg);
 }
 
+/* The body sets the page-wide background, text color, and default font. */
 body {
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 14%), transparent 28%),
-        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 14%), transparent 28%),
-        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 13%), transparent 30%),
-        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 13%), transparent 30%),
-        #000;
-    color: #fff;
-    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--paper);
+    font: 400 17px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
 }
 
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    min-height: 88px;
-    padding: 0 2%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 28px;
-    background: #000;
-    border-bottom: 1px solid #292929;
-}
-
-.logo {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-    flex: 0 0 auto;
-}
-
-.logo img {
-    display: block;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    object-fit: cover;
-
-    /* 3D effect */
-    border: 2px solid #8b3030;
-    box-shadow:
-        0 4px 8px rgba(0, 0, 0, 0.7),
-        0 0 12px rgba(180, 40, 40, 0.4),
-        inset 0 0 5px rgba(255, 255, 255, 0.2);
-
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.logo img:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 16px rgba(180, 40, 40, 0.5);
-}
-.logo span {
-    color: #e00000;
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-left: 12px;
-    white-space: nowrap;
-    cursor: default;
-}
-
-
-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-nav a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 20px;
-    border: 1px solid #572323;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #171313, #0c0b0b);
-    color: #f1eded;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.25px;
-    white-space: nowrap;
-    box-shadow: 0 4px 14px rgb(0 0 0 / 25%);
-    transition: background 0.25s ease, border-color 0.25s ease,
-                color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-nav a:hover,
-nav a:focus-visible {
-    border-color: #b93838;
-    background: linear-gradient(145deg, #451919, #241010);
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgb(145 30 30 / 22%);
-}
-
-nav a:focus-visible {
-    outline: 2px solid #e36b6b;
-    outline-offset: 3px;
-}
-
-.hero {
-    position: relative;
-    isolation: isolate;
-    min-height: calc(100vh - 88px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 3%;
-    padding: 56px 4%;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 16%), transparent 30%),
-        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 16%), transparent 30%),
-        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 14%), transparent 32%),
-        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 14%), transparent 32%),
-        #000;
-}
-
-.hero-copy {
-    position: relative;
-    z-index: 1;
-    flex: 1 1 55%;
-    padding-left: 0.5%;
-}
-
-.hero::after,
-.about-section::after,
-.story-placeholder::after {
+/* fine film grain over the whole page */
+body::after {
     content: "";
-    position: absolute;
-    z-index: 0;
+    position: fixed;
     inset: 0;
-    background-image:
-        radial-gradient(circle, rgb(255 220 139 / 58%) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgb(231 181 76 / 38%) 0 1.2px, transparent 2px),
-        radial-gradient(circle, rgb(255 219 137 / 27%) 0 2px, transparent 4px);
-    background-size: 113px 137px, 179px 151px, 227px 211px;
-    background-position: 12px 25px, 70px 43px, 28px 90px;
-    background-attachment: fixed;
-    opacity: 0.2;
+    z-index: 2000;
     pointer-events: none;
+    opacity: .055;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27220%27%20height%3D%27220%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%201%200%200%200%200%201%200%200%200%200%201%200%200%200%20.55%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");
 }
 
-.hero-copy h1 {
-    margin-bottom: 14px;
-    color: #fff;
-    font-size: clamp(48px, 7.5vw, 76px);
-    line-height: 1.05;
-    font-weight: 700;
-    letter-spacing: -1.5px;
-}
-
-.hero-founder,
-.hero-description {
-    color: #f1f1f1;
-    font-size: clamp(19px, 2.6vw, 30px);
-    line-height: 1.42;
-    font-weight: 400;
-}
-
-.hero-founder {
-    margin-bottom: 2px;
-}
-
-.hero-founder strong {
-    font-weight: 700;
-}
-
-.hero-portrait-frame {
-    position: relative;
-    z-index: 1;
-    flex: 0 1 49%;
-    width: 49%;
-    height: clamp(320px, 48vw, 445px);
-    overflow: visible;
-    box-shadow: 0 0 16px rgb(213 180 94 / 12%);
-}
-
-.hero-portrait-frame svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.about-section {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
-    align-items: center;
-    gap: clamp(32px, 5vw, 76px);
-    padding: clamp(52px, 8vh, 86px) clamp(24px, 5.5vw, 80px);
-    background:
-        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 15%), transparent 30%),
-        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 15%), transparent 30%),
-        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 13%), transparent 32%),
-        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 13%), transparent 32%),
-        #000;
-    scroll-margin-top: 24px;
-}
-
-.journey-photo-frame {
-    position: relative;
-    z-index: 1;
-    justify-self: center;
-    width: min(100%, 410px);
-    height: clamp(340px, 42vw, 540px);
-    overflow: hidden;
-    padding: 5px;
-    background: #000;
-    border: 1px solid #d5b45e;
-    border-radius: 50%;
-    box-shadow: 0 0 16px rgb(213 180 94 / 12%);
-}
-
-.journey-photo-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    object-fit: cover;
-    object-position: center 35%;
-}
-
-.journey-frame {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 760px);
-    margin: 0;
-    padding: clamp(46px, 4vw, 60px) clamp(14px, 2vw, 24px) clamp(18px, 2vw, 28px);
-    border: 4px double #a88b49;
-    background: linear-gradient(135deg, rgb(20 19 15 / 70%), rgb(5 5 5 / 92%) 48%, rgb(20 17 11 / 64%));
-    box-shadow: inset 0 0 46px rgb(187 144 54 / 7%), 0 0 34px rgb(0 0 0 / 50%);
-}
+img { max-width: 100%; }
+::selection { background: var(--gold); color: #0a0908; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 
-.journey-frame::before {
-    content: "❧  ✦  ❧";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0 12px;
-    background: #0b0a08;
-    color: #c5a552;
-    font-family: Georgia, serif;
-    font-size: clamp(18px, 2vw, 26px);
-    line-height: 1;
-    letter-spacing: 2px;
-    white-space: nowrap;
-}
-
-.journey-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    border: 1px solid #a88b49;
-}
-
-.journey-table th,
-.journey-table td {
-    padding: clamp(10px, 1.1vw, 15px) clamp(12px, 1.5vw, 20px);
-    border: 1px solid #a88b49;
-    text-align: left;
-    font-size: clamp(16px, 1.75vw, 23px);
-    line-height: 1.25;
-    overflow-wrap: break-word;
-    word-break: normal;
-}
-
-.journey-table th {
-    width: 35%; 
-    color: #d0ad55;
-    font-weight: 500;
-}
- 
-.journey-table th span {
-    display: inline-block;
-    margin-right: 14px;
-    color: #c4a14d;
-    font-family: Georgia, serif;
-    font-size: 0.9em;
-}
-
-.journey-table td {
-    color: #f5f3ef;
-    font-weight: 700;
-    font-size: clamp(16px, 1.8vw, 24px);
-}
-
-.journey-info {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-}
-
-.story-link {
-    display: inline-block;
-    margin: 34px 0 0;
-    padding: 0 2px 8px;
-    border-bottom: 3px solid #858585;
-    color: #858585;
-    font-size: clamp(21px, 2.4vw, 31px);
-    font-style: italic;
-    text-decoration: none;
-    transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
-}
-
-.story-link:hover,
-.story-link:focus-visible {
-    color: #d5b45e;
-    border-color: #d5b45e;
-    transform: translateY(-2px);
-}
-
-.story-link:focus-visible {
-    outline: 2px solid #d5b45e;
-    outline-offset: 5px;
-}
-
-.story-placeholder {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-    padding: clamp(64px, 10vh, 100px) clamp(28px, 8.5vw, 100px);
-    background-color: #000;
-    background-image:
-        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 15%), transparent 30%),
-        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 15%), transparent 30%),
-        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 13%), transparent 32%),
-        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 13%), transparent 32%);
-    scroll-margin-top: 24px;
-}
-
-.story-placeholder::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    top: 80px;
-    right: 0;
-    bottom: 0;
-    left: auto;
-    width: 68%;
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), /*fade bg of story */
-        url("img/bg-story-blended.jpeg");
-    background-position: center, right center;
-    background-size: cover, contain;
+/* ---------- shared label style (small caps line with icon) ---------- */
+.hero-copy::before,
+.awards-list::before,
+.work-heading::before {
+    display: block;
+    padding-left: 38px;
+    font: 600 14px/24px var(--ui);
+    letter-spacing: .34em;
+    color: var(--gold);
     background-repeat: no-repeat;
-    background-attachment: fixed;  /*fixed bg img of story section */
-    -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, #000 62%),
-        linear-gradient(to bottom, transparent 0%, #000 8%, #000 100%),
-        linear-gradient(to left, transparent 0%, #000 20%);
-    -webkit-mask-composite: source-in;
-    mask-image:
-        linear-gradient(to right, transparent 0%, #000 62%),
-        linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%),
-        linear-gradient(to left, transparent 0%, #000 20%);
-    mask-composite: intersect;
-    pointer-events: none;
-}
-
-.story-placeholder::after {
-    background-attachment: fixed;
-}
-
-.story-content {
-    position: relative;
-    z-index: 1;
-    width: 90%;
-    max-width: 1200px;
-}
-
-.story-content h2 {
-    margin: 0 0 4px;
-    color: #fff;
-    font-size: clamp(54px, 8vw, 82px);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -1.5px;
-}
-
-.story-rule {
-    position: relative;
-    width: min(100%, 390px);
-    height: 48px;
-    border-top: 7px solid #a6a6a6;
-}
-
-.story-rule::after {
-    content: "";
-    position: absolute;
-    top: 39px;
-    left: 0;
-    width: 50%;
-    border-top: 4px solid #a6a6a6;
-}
-
-.story-content p {
-    margin-top: 12px;
-    color: #f1f1f1;
-    font-size: clamp(16px, 1.8vw, 22px);
-    font-weight: 400;
-    line-height: 1.38;
-    text-shadow: 0 2px 8px rgb(0 0 0 / 45%);
-    width:90%;
-    max-width:none;
-}
-
-.story-return {
-    display: inline-block;
-    margin-top: 28px;
-    color: #c7c7c7;
-    font-size: 16px;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-    transition: color 180ms ease;
-}
-
-.story-return:hover,
-.story-return:focus-visible {
-    color: #fff;
-}
-
-.achievements-section {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-    overflow: hidden;
-    padding: clamp(64px, 9vh, 96px) clamp(28px, 8.5vw, 100px);
-    background:
-        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 18%), transparent 27%),
-        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 16%), transparent 27%),
-        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 17%), transparent 30%),
-        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 17%), transparent 30%),
-        linear-gradient(180deg, #080807, #020202 48%, #080706);
-    scroll-margin-top: 0;
-}
-
-.achievements-section::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 2% 6%;
-    background: url("img/blur%20logo%20bg.jpeg") center / min(82vw, 1100px) auto no-repeat;
-    opacity: 0.22;
-    filter: blur(8px) brightness(0.48);
-    pointer-events: none;
-}
-
-.awards-list {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 1100px);
-    margin: 0 auto;
-}
-
-.achievements-section::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background-image:
-        radial-gradient(circle, rgb(255 220 139 / 75%) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgb(231 181 76 / 48%) 0 1.2px, transparent 2px),
-        radial-gradient(circle, rgb(255 219 137 / 36%) 0 2px, transparent 4px);
-    background-size: 113px 137px, 179px 151px, 227px 211px;
-    background-position: 12px 25px, 70px 43px, 28px 90px;
-    background-attachment: fixed;
-    opacity: 0.24;
-    pointer-events: none;
-}
-
-.award-entry {
-    display: grid;
-    grid-template-columns: minmax(210px, 31%) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(28px, 5vw, 64px);
-    padding: clamp(24px, 4vh, 38px) 0;
-}
-
-.award-entry + .award-entry {
-    border-top: 1px solid rgb(213 180 94 / 62%);
-}
-
-.award-image-frame {
-    height: clamp(170px, 21vw, 245px);
-    overflow: hidden;
-    border: 1px solid #b99a4c;
-    border-radius: 8px;
-    background: #090807;
-    box-shadow: 0 8px 28px rgb(0 0 0 / 45%), 0 0 18px rgb(213 180 94 / 10%);
-}
-
-.award-image-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.award-copy h3 {
-    margin-bottom: 18px;
-    color: #fff;
-    font-size: clamp(25px, 3.15vw, 39px);
-    line-height: 1.18;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-
-.award-details {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: #d5b45e;
-    font-size: clamp(15px, 1.55vw, 19px);
-    line-height: 1.5;
-}
-
-.award-details::before,
-.award-details::after {
-    content: "❧";
-    flex: 0 0 auto;
-    color: #c6a34f;
-    font-family: Georgia, serif;
-    font-size: 31px;
-    line-height: 1;
-}
-
-.award-details::after {
-    transform: scaleX(-1);
-}
-
-.work-section {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-    overflow: hidden;
-    padding: clamp(48px, 7vh, 76px) clamp(20px, 6vw, 80px) clamp(64px, 9vh, 96px);
-    background:
-        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 18%), transparent 27%),
-        radial-gradient(ellipse at 100% 0%, rgb(184 130 37 / 16%), transparent 27%),
-        radial-gradient(ellipse at 0% 100%, rgb(178 119 25 / 17%), transparent 30%),
-        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 17%), transparent 30%),
-        linear-gradient(180deg, #10100f, #080807 48%, #10100f);
-    scroll-margin-top: 24px;
-}
-
-.work-section::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background-image:
-        radial-gradient(circle, rgb(255 220 139 / 75%) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgb(231 181 76 / 48%) 0 1.2px, transparent 2px),
-        radial-gradient(circle, rgb(255 219 137 / 36%) 0 2px, transparent 4px);
-    background-size: 113px 137px, 179px 151px, 227px 211px;
-    background-position: 12px 25px, 70px 43px, 28px 90px;
-    background-attachment: fixed;
-    opacity: 0.2;
-    pointer-events: none;
-}
-
-.work-content {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 1120px);
-    margin: 0 auto;
-}
-
-.work-heading {
-    margin-bottom: 28px;
-    color: #d5b45e;
-    text-align: center;
-    font-size: clamp(25px, 3vw, 36px);
-    letter-spacing: 1.2px;
-    font-weight: 700;
-}
-
-.work-divider {
-    position: relative;
-    width: min(100%, 350px);
-    height: 20px;
-    margin: -19px auto 28px;
-    border-bottom: 1px solid rgb(213 180 94 / 72%);
-}
-
-.work-divider::after {
-    content: "✦";
-    position: absolute;
-    left: 50%;
-    bottom: -9px;
-    padding: 0 9px;
-    transform: translateX(-50%);
-    background: #10100f;
-    color: #d5b45e;
-    font-size: 13px;
-}
-
-.work-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.work-card {
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #484641;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #20201e, #171716);
-    box-shadow: 0 10px 28px rgb(0 0 0 / 36%);
-}
-
-.work-thumbnail-link {
-    display: block;
-    overflow: hidden;
-    border: 1px solid #68645b;
-    border-radius: 8px;
-    background: #090908;
-}
-
-.work-thumbnail-link img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    transition: transform 220ms ease, filter 220ms ease;
-}
-
-.work-thumbnail-link:hover img,
-.work-thumbnail-link:focus-visible img {
-    transform: scale(1.025);
-    filter: brightness(1.08);
-}
-
-.work-thumbnail-link:focus-visible {
-    outline: 2px solid #d5b45e;
-    outline-offset: 3px;
-}
-
-.work-meta {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 10px;
-    color: #c8c5bf;
-    font-size: clamp(13px, 1.35vw, 17px);
-    line-height: 1.4;
-}
-
-.work-title {
-    min-width: 0;
-    color: #f0ede7;
-    font-weight: 700;
-}
-
-.work-dot {
-    color: #d5b45e;
-}
-
-.work-category {
-    white-space: nowrap;
-}
-
-.work-badge {
-    flex: 0 0 auto;
-    margin-left: auto;
-    padding: 3px 7px;
-    border: 1px solid #72603a;
-    border-radius: 5px;
-    background: rgb(164 132 61 / 18%);
-    color: #d9c48d;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.25px;
-    white-space: nowrap;
-}
-
-.work-episode {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 4px 9px;
-    border: 1px solid #5a4d32;
-    border-radius: 5px;
-    background: rgb(139 108 45 / 12%);
-    color: #d3c39d;
-    font-size: 13px;
-    line-height: 1.35;
-}
-
-.work-card hr {
-    margin-top: 10px;
-    border: 0;
-    border-top: 1px solid #454440;
-}
-
-.application-section {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: clamp(48px, 8vh, 84px) 20px;
-    background:
-        radial-gradient(ellipse at 0% 0%, rgb(184 130 37 / 14%), transparent 28%),
-        radial-gradient(ellipse at 100% 100%, rgb(178 119 25 / 12%), transparent 30%),
-        #050505;
-    scroll-margin-top: 24px;
-}
-
-.contact-section {
-    padding: clamp(48px, 8vw, 96px) 6%;
-    background: #080808;
-    scroll-margin-top: 24px;
-}
-.contact-card {
-    position: relative;
-    width: min(100%, 1120px);
-    margin: 0 auto;
-    padding: clamp(32px, 6vw, 76px);
-    overflow: hidden;
-    color: #f5f5f5;
-    text-align: center;
-    border: 1px solid rgb(255 54 65 / 65%);
-    border-radius: 28px;
-    background: radial-gradient(ellipse at 50% 20%, rgb(86 8 12 / 24%), transparent 62%), #090909;
-    box-shadow: 0 0 18px rgb(255 35 48 / 12%), inset 0 0 20px rgb(255 35 48 / 5%);
-}
-.contact-title {
-    margin: 0;
-    color: #ff303c;
-    font-size: clamp(38px, 7vw, 82px);
-    font-weight: 800;
-    letter-spacing: .04em;
-    text-shadow: 0 0 10px rgb(255 35 48 / 80%), 0 0 30px rgb(255 35 48 / 50%);
-}
-.contact-subtitle {
-    margin: clamp(20px, 4vw, 42px) 0 clamp(28px, 5vw, 54px);
-    font-size: clamp(20px, 3.5vw, 38px);
-    line-height: 1.4;
-}
-.contact-divider {
-    height: 1px;
-    margin: 0 0 clamp(26px, 5vw, 52px);
-    border: 0;
-    background: linear-gradient(90deg, transparent, #ff303c 20%, #ff303c 80%, transparent);
-    box-shadow: 0 0 12px #ff303c;
-}
-.contact-links {
-    display: grid;
-    gap: 16px;
-    width: min(100%, 540px);
-    margin: 0 auto;
-}
-.contact-link {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding: 10px 16px;
-    color: #f5f5f5;
-    font-size: clamp(22px, 4vw, 38px);
-    text-align: left;
-    text-decoration: none;
-    border-radius: 12px;
-    transition: background-color .2s ease, transform .2s ease;
-}
-.contact-link:hover, .contact-link:focus-visible {
-    background: rgb(255 48 60 / 9%);
-    transform: translateX(4px);
-    outline: none;
-}
-.contact-icon {
-    width: 42px;
-    height: 42px;
-    flex: 0 0 42px;
-    color: #ff303c;
-    filter: drop-shadow(0 0 7px rgb(255 35 48 / 80%));
-}
-.contact-sparkle {
-    position: absolute;
-    right: 5%;
-    bottom: 12%;
-    color: #eee;
-    font-size: 34px;
-}
-
-.application-section::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background-image:
-        radial-gradient(circle, rgb(255 220 139 / 58%) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgb(231 181 76 / 38%) 0 1.2px, transparent 2px),
-        radial-gradient(circle, rgb(255 219 137 / 27%) 0 2px, transparent 4px);
-    background-size: 113px 137px, 179px 151px, 227px 211px;
-    background-position: 12px 25px, 70px 43px, 28px 90px;
-    background-attachment: fixed;
-    opacity: 0.18;
-    pointer-events: none;
-}
-
-.application-card {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 820px);
-    margin: 0 auto;
-    overflow: hidden;
-    border: 1px solid #5d292d;
-    border-radius: 16px;
-    background: linear-gradient(145deg, rgb(20 20 21 / 97%), rgb(11 11 12 / 98%));
-    box-shadow: 0 0 28px rgb(137 20 31 / 12%), 0 18px 48px rgb(0 0 0 / 45%);
-}
-
-.application-heading {
-    padding: clamp(28px, 5vw, 44px) 24px 25px;
-    border-bottom: 1px solid rgb(194 38 54 / 50%);
-    background: radial-gradient(ellipse at 50% 0%, rgb(137 20 31 / 18%), transparent 72%);
-    text-align: center;
-}
-
-.application-heading h2 {
-    color: #f04b5c;
-    font-size: clamp(26px, 5vw, 39px);
-    line-height: 1.15;
-    letter-spacing: 1px;
-    text-shadow: 0 0 18px rgb(237 48 67 / 28%);
-}
-
-.application-heading p {
-    margin-top: 8px;
-    color: #c8c2c3;
-    font-size: clamp(14px, 2.8vw, 20px);
-    letter-spacing: clamp(2px, 0.65vw, 5px);
-}
-
-.application-form {
-    padding: clamp(24px, 5vw, 42px);
-}
-
-.application-field {
-    margin-bottom: 24px;
-}
-
-.application-field > label,
-.application-field legend {
-    display: block;
-    margin-bottom: 9px;
-    color: #f0eded;
-    font-size: 17px;
-    font-weight: 600;
-}
-
-.required-mark {
-    color: #ff5263;
-}
-
-.application-form input[type="text"],
-.application-form input[type="tel"],
-.application-form input[type="number"],
-.application-form textarea {
-    display: block;
-    width: 100%;
-    min-height: 54px;
-    padding: 13px 16px;
-    border: 1px solid #67353a;
-    border-radius: 9px;
-    outline: none;
-    background: #1a1a1d;
-    color: #f5f2f2;
-    font: inherit;
-    font-size: 16px;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
-}
-
-.application-form textarea {
-    min-height: 142px;
-    resize: vertical;
-}
-
-.application-form input::placeholder,
-.application-form textarea::placeholder {
-    color: #939093;
-}
-
-.application-form input:focus,
-.application-form textarea:focus {
-    border-color: #e34354;
-    box-shadow: 0 0 0 3px rgb(227 67 84 / 12%), 0 0 16px rgb(227 44 65 / 17%);
-}
-
-.application-form [aria-invalid="true"] {
-    border-color: #ff5263;
-}
-
-.application-field fieldset {
-    min-width: 0;
-    border: 0;
-}
-
-.application-options {
-    display: flex;
-    gap: 25px;
-}
-
-.application-options label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: #e6e1e2;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.application-options input {
-    width: 19px;
-    height: 19px;
-    accent-color: #e34354;
-}
-
-.field-error {
-    display: block;
-    min-height: 0;
-    margin-top: 5px;
-    color: #ff8791;
-    font-size: 13px;
-}
-
-.application-submit {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: 62px;
-    margin-top: 4px;
-    border: 1px solid #ff3c50;
-    border-radius: 10px;
-    background: linear-gradient(110deg, #ba1528, #e11d35 50%, #b9152a);
-    color: #fff;
-    font: inherit;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    box-shadow: 0 0 18px rgb(224 27 51 / 27%), inset 0 1px rgb(255 255 255 / 14%);
-    transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
-}
-
-.application-submit:hover:not(:disabled) {
-    transform: translateY(-2px);
-    filter: brightness(1.12);
-    box-shadow: 0 0 25px rgb(224 27 51 / 40%);
-}
-
-.application-submit:disabled {
-    cursor: wait;
-    opacity: 0.8;
-}
-
-.application-submit.is-success {
-    width: 66px;
-    min-height: 66px;
-    margin-right: auto;
-    margin-left: auto;
-    border-radius: 50%;
+    background-position: left center;
+    background-size: 24px 24px;
+}
+
+/* ---------- header ---------- */
+/* The header holds the site logo and navigation and stays visible while scrolling. */
+header {
+    position: sticky; top: 0; z-index: 1000;
+    height: var(--header-h);
+    padding-inline: var(--gutter);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    background: rgb(10 9 8 / 88%);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+}
+header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+    opacity: .4; pointer-events: none;
+}
+/* This class places the logo image and its name next to each other. */
+.logo { display: flex; align-items: center; gap: 14px; flex: none; }
+.logo img {
+    width: 46px; height: 46px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 0 3px rgb(200 150 74 / 12%);
+    transition: transform .3s ease;
+}
+.logo img:hover { transform: scale(1.06); }
+.logo span {
+    font: 600 17px/1 var(--ui); letter-spacing: .2em; text-transform: uppercase;
+    color: var(--paper); white-space: nowrap;
+}
+
+nav { display: flex; align-items: center; gap: 4px; }
+nav a {
+    position: relative; padding: 10px 14px;
+    font: 600 15px/1 var(--ui); letter-spacing: .18em; text-transform: uppercase;
+    text-decoration: none; white-space: nowrap; color: var(--paper-dim);
+    transition: color .2s ease, background .2s ease;
+}
+nav a::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 1px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+}
+nav a:hover,
+nav a:focus-visible {
+    color: var(--red-hot);
+    border: 1px solid var(--red-hot);
     background: transparent;
-    box-shadow: none;
-    cursor: default;
-    animation: confirmation-pop 420ms ease both;
 }
 
-.application-submit svg {
-    width: 42px;
-    height: 42px;
-    overflow: visible;
+nav a:hover::after,
+nav a:focus-visible::after {
+    transform: scaleX(0);
 }
 
-.application-submit svg path {
-    fill: none;
-    stroke: #ff354a;
-    stroke-width: 5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-dasharray: 40;
-    stroke-dashoffset: 40;
-    animation: draw-check 460ms 120ms ease forwards;
+nav a[href="#application-form"] {
+    margin-left: 12px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
 }
 
-.application-status {
-    margin-top: 16px;
-    color: #ff8791;
-    text-align: center;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-.application-status:empty {
+nav a[href="#application-form"]::after {
     display: none;
 }
 
-.application-status.is-success {
-    color: #f0d58b;
-    font-size: 17px;
-    font-weight: 600;
+nav a[href="#application-form"]:hover {
+    border-color: var(--red-hot);
+    color: var(--red-hot);
+    background: transparent;
 }
 
-@keyframes draw-check {
-    to { stroke-dashoffset: 0; }
+
+nav a[href="#application-form"] {
+    margin-left: 12px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    color: var(--paper-dim);
 }
 
-@keyframes confirmation-pop {
-    from { transform: scale(0.72); opacity: 0.25; }
-    to { transform: scale(1); opacity: 1; }
+nav a[href="#application-form"]::after {
+    display: none;
 }
 
-@media (max-width: 700px) {
-    header {
-        padding: 22px 6%;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    nav {
-        width: 100%;
-        gap: 10px;
-    }
-
-    nav a {
-        font-size: 13px;
-        min-height: 42px;
-        padding: 0 16px;
-    }
-
-    .hero {
-        min-height: auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 34px;
-        padding: 54px 7% 48px;
-    }
-
-    .hero-copy {
-        flex: auto;
-        padding-left: 0;
-    }
-
-    .hero-copy h1 {
-        font-size: clamp(46px, 12vw, 68px);
-    }
-
-    .hero-founder,
-    .hero-description {
-        font-size: clamp(18px, 5vw, 24px);
-    }
-
-    .hero-portrait-frame {
-        align-self: center;
-        flex: none;
-        width: min(100%, 430px);
-        height: clamp(300px, 90vw, 410px);
-    }
-
-    .about-section {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        min-height: auto;
-        padding: 44px 5%;
-    }
-
-    .journey-photo-frame {
-        width: min(100%, 340px);
-        height: clamp(320px, 88vw, 390px);
-    }
-
-    .journey-frame {
-        width: 100%;
-        padding: 58px 10px 14px;
-        border-width: 3px;
-    }
-
-    .journey-table th,
-    .journey-table td {
-        padding: 10px 8px;
-        font-size: clamp(15px, 4.1vw, 20px);
-    }
-
-    .journey-table {
-    width: 100%;
-    table-layout: fixed;
+nav a[href="#application-form"]:hover {
+    background: transparent;
+    border-color: var(--red-hot);
+    color: var(--red-hot);
+}
+.nav-toggle {
+    display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
+    border: 1px solid var(--line); background: transparent; color: var(--paper); cursor: pointer;
 }
 
+/* ---------- film strip divider ---------- */
+.filmstrip {
+    height: 34px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2234%22%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%2212%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%23e7dcc6%22%20fill-opacity%3D%22.34%22/%3E%3C/svg%3E") center / 32px 34px repeat-x, #050404;
+    border-block: 1px solid #1c1812;
+}
+
+/* ---------- hero ---------- */
+/* Hero styles arrange the main introduction and portrait near the top of the page. */
+.hero {
+    position: relative; isolation: isolate;
+    min-height: min(840px, calc(100svh - var(--header-h)));
+    display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    align-items: center; gap: clamp(36px, 6vw, 100px);
+    padding: clamp(56px, 8vw, 110px) var(--gutter);
+    background:
+        radial-gradient(ellipse 52% 70% at 80% 48%, rgb(200 150 74 / 17%), transparent 70%),
+        radial-gradient(ellipse 38% 50% at 0% 100%, rgb(168 35 43 / 16%), transparent 70%),
+        radial-gradient(ellipse at 50% 50%, transparent 50%, rgb(0 0 0 / 55%) 100%),
+        var(--bg);
+}
+.hero-copy::before {
+    content: "ACTOR  ·  WRITER  ·  FILMMAKER";
+    margin-bottom: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222.5%22%20y%3D%229%22%20width%3D%2212.5%22%20height%3D%229.5%22%20rx%3D%221.5%22/%3E%3Cpath%20d%3D%22M15%2012.4l6.5-3.4v8.6l-6.5-3.4z%22/%3E%3Ccircle%20cx%3D%226.3%22%20cy%3D%225.7%22%20r%3D%222.6%22/%3E%3Ccircle%20cx%3D%2211.7%22%20cy%3D%225.7%22%20r%3D%222.6%22/%3E%3C/svg%3E");
+}
+.hero-copy h1 {
+    width: min-content;
+    margin-bottom: 30px;
+    font: 400 clamp(104px, 15.5vw, 232px)/.84 var(--display);
+    letter-spacing: .01em; text-transform: uppercase; color: var(--paper);
+}
+.hero-founder {
+    font: 500 clamp(19px, 1.8vw, 25px)/1.4 var(--sans); color: var(--paper);
+}
+.hero-founder strong { font-weight: 700; color: var(--gold-soft); }
+.hero-description {
+    max-width: 34ch; margin-top: 24px; padding-left: 20px;
+    border-left: 2px solid var(--red);
+    font: italic 400 clamp(18px, 1.6vw, 22px)/1.6 var(--serif); color: var(--paper-dim);
+}
+
+.hero-portrait-frame {
+    position: relative; justify-self: end;
+    width: min(100%, 470px); aspect-ratio: 4 / 5;
+}
+.hero-portrait-frame img {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+    border: 1px solid var(--line);
+    box-shadow: 0 34px 70px rgb(0 0 0 / 60%);
+    filter: contrast(1.05) saturate(.95);
+}
+/* viewfinder corners */
+.hero-portrait-frame::before {
+    content: ""; position: absolute; inset: -16px; z-index: 1; pointer-events: none;
+    --c: var(--gold);
+    background:
+        linear-gradient(var(--c), var(--c)) 0 0 / 26px 2px,
+        linear-gradient(var(--c), var(--c)) 0 0 / 2px 26px,
+        linear-gradient(var(--c), var(--c)) 100% 0 / 26px 2px,
+        linear-gradient(var(--c), var(--c)) 100% 0 / 2px 26px,
+        linear-gradient(var(--c), var(--c)) 0 100% / 26px 2px,
+        linear-gradient(var(--c), var(--c)) 0 100% / 2px 26px,
+        linear-gradient(var(--c), var(--c)) 100% 100% / 26px 2px,
+        linear-gradient(var(--c), var(--c)) 100% 100% / 2px 26px;
+    background-repeat: no-repeat;
+}
+/* blinking record dot */
+.hero-portrait-frame::after {
+    content: ""; position: absolute; top: 22px; right: 22px; z-index: 2;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--red-hot); box-shadow: 0 0 0 5px rgb(201 45 55 / 25%);
+    animation: rec 2.2s ease-in-out infinite;
+}
+@keyframes rec { 50% { opacity: .2; } }
+
+/* ---------- about ---------- */
+/* About styles control the layout of the production details area. */
+.about-section {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .35fr);
+    align-items: center; gap: clamp(16px, 4vw, 48px);
+    padding: clamp(80px, 10vw, 150px) var(--gutter);
+    background: radial-gradient(ellipse 50% 60% at 14% 50%, rgb(200 150 74 / 8%), transparent 70%), var(--bg-2);
+}
+.journey-info { max-width: 720px; }
+.journey-frame {
+    position: relative; margin: 0; padding: 0 0 10px; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 40%);
+}
+.journey-frame::before {
+    content: ""; display: block; height: 30px; background: var(--clap);
+    border-bottom: 1px solid var(--line);
+}
+.journey-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.journey-table th, .journey-table td {
+    padding: 17px clamp(18px, 3vw, 32px); text-align: left; vertical-align: baseline;
+    border-bottom: 1px solid var(--line-soft); overflow-wrap: anywhere;
+}
+.journey-table tr:last-child th, .journey-table tr:last-child td { border-bottom: 0; }
 .journey-table th {
-    width: 35%;
+    width: 38%;
+    font: 600 14px/1.3 var(--ui); letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+}
+.journey-table th span { display: none; }
+.journey-table td { font: 500 clamp(19px, 1.9vw, 24px)/1.3 var(--sans); color: var(--paper); }
+
+.story-link {
+    display: inline-flex; align-items: center; justify-self: start; align-self: start; transform: translate(-165px); gap: 14px; margin-top: 0; padding: 15px 26px;
+    border: 1px solid var(--gold); color: var(--paper);
+    font: 600 16px/1 var(--ui); letter-spacing: .24em; text-decoration: none;
+    transition: background .25s ease, color .25s ease;
+}
+.story-link::after { content: "→"; font-size: 20px; letter-spacing: 0; }
+.story-link:hover, .story-link:focus-visible { background: var(--gold); color: #0a0908; }
+
+
+/* slate quote */
+.slate-quote {
+    position: relative; margin: 6px 0 0; padding: 30px clamp(18px, 3vw, 32px) 26px;
+    border-top: 1px solid var(--line); background: linear-gradient(180deg, rgb(168 35 43 / 12%), transparent);
+}
+.slate-quote::before {
+    content: ""; position: absolute; left: 0; top: 30px; bottom: 26px; width: 3px; background: var(--red);
+}
+.slate-quote p {
+    font: 600 clamp(26px, 3vw, 38px)/1.35 var(--serif); color: var(--paper);
+}
+.slate-quote footer {
+    margin-top: 10px; font: 600 14px/1.3 var(--ui); letter-spacing: .24em; text-transform: uppercase; color: var(--gold);
 }
 
-.journey-table td {
-    width: 65%;
-    overflow-wrap: anywhere;
+/* ---------- story ---------- */
+/* Story styles set the space and background for the biography section. */
+.story-placeholder {
+    position: relative;
+    padding: clamp(80px, 10vw, 150px) var(--gutter);
+    background:
+        radial-gradient(ellipse 45% 60% at 0% 30%, rgb(168 35 43 / 11%), transparent 70%),
+        var(--bg);
+}
+.story-content {
+    display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: clamp(44px, 7vw, 112px); align-items: start;
+}
+.story-aside { position: sticky; top: calc(var(--header-h) + 36px); }
+.story-aside h2 {
+    font: 400 clamp(64px, 8vw, 116px)/.88 var(--display);
+    letter-spacing: .01em; text-transform: uppercase; color: var(--paper);
+}
+.story-rule {
+    width: 118px; height: 26px; margin: 22px 0 6px;
+    background:
+        linear-gradient(var(--gold), var(--gold)) left center / 80px 1px no-repeat,
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229.2%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%226.7%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2217.3%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2217.3%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%226.7%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3C/svg%3E") right center / 24px 24px no-repeat;
+}
+.story-visual {
+    display: block; width: 100%; margin-top: 26px; aspect-ratio: 4 / 3.4; object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 60%, transparent 100%);
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 60%, transparent 100%);
+}
+.story-text p {
+    max-width: 64ch; white-space: pre-line;
+    font: 400 clamp(17px, 1.3vw, 19.5px)/1.9 var(--serif); color: #ddd3c1;
+}
+.story-text p::first-letter {
+    float: left; margin: 6px 14px 0 0;
+    font: 400 92px/.78 var(--display); color: var(--gold);
+}
+.story-return {
+    display: inline-block; margin-top: 40px;
+    font: 600 15px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gold-soft); text-decoration: none; padding-bottom: 6px;
+    border-bottom: 1px solid var(--line); transition: color .2s, border-color .2s;
+}
+.story-return:hover, .story-return:focus-visible { color: var(--paper); border-color: var(--gold); }
+
+/* ---------- achievements ---------- */
+/* These styles contain the award list and its decorative background. */
+.achievements-section {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: clamp(80px, 10vw, 150px) var(--gutter);
+    background: var(--bg-2);
+}
+.achievements-section::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: .09; pointer-events: none;
+    background: url("img/blur%20logo%20bg.jpeg") center / min(95vw, 1150px) auto no-repeat;
+}
+.awards-list::before {
+    content: "RECOGNITION"; margin-bottom: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7.5%203.5h9v6a4.5%204.5%200%200%201-9%200z%22/%3E%3Cpath%20d%3D%22M7.5%205H4.2v1.6a3.2%203.2%200%200%200%203.3%203.2M16.5%205h3.3v1.6a3.2%203.2%200%200%201-3.3%203.2%22/%3E%3Cpath%20d%3D%22M12%2014v4M9%2020.5h6M10%2018h4v2.5h-4z%22/%3E%3C/svg%3E");
+}
+.award-entry {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center; gap: clamp(32px, 6vw, 88px);
+    padding-block: clamp(34px, 5vw, 60px);
+    border-top: 1px solid var(--line-soft);
+}
+.award-entry:first-of-type { border-top-color: var(--line); }
+.award-entry:nth-child(even) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.award-entry:nth-child(even) .award-image-frame { order: 2; }
+
+.award-image-frame {
+    position: relative; padding: 8px; background: #050404;
+    border: 1px solid var(--line); box-shadow: 0 26px 50px rgb(0 0 0 / 50%);
+}
+.award-image-frame::after {
+    content: ""; position: absolute; inset: 8px; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 45%) 100%);
+}
+.award-image-frame img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.award-image-frame.is-document { background: #14110e; text-align: center; }
+.award-image-frame.is-document::after { display: none; }
+.award-image-frame.is-document img {
+    width: auto; max-height: 500px; aspect-ratio: auto; object-fit: contain; margin: 0 auto;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 50%);
 }
 
-.journey-table th span {
-    margin-right: 5px;
+.award-copy::before {
+    content: ""; display: block; width: 44px; height: 44px; margin-bottom: 22px;
+    background: center / contain no-repeat;
 }
-
-    .story-placeholder {
-        min-height: 100vh;
-        padding: 56px 7% clamp(320px, 92vw, 430px);
-    }
-
-    .story-placeholder::before {
-        inset: auto 0 0;
-        width: 100%;
-        height: clamp(320px, 92vw, 430px);
-        background-position: center, center bottom;
-        -webkit-mask-image:
-            linear-gradient(to right, transparent 0%, #000 24%),
-            linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%),
-            linear-gradient(to left, transparent 0%, #000 24%);
-        -webkit-mask-composite: source-in;
-        mask-image:
-            linear-gradient(to right, transparent 0%, #000 24%),
-            linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%),
-            linear-gradient(to left, transparent 0%, #000 24%);
-        mask-composite: intersect;
-    }
-
-    .story-content {
-        width: 100%;
-    }
-
-    .achievements-section {
-        min-height: 100vh;
-        padding: 56px 7%;
-    }
-
-    html {
-        scroll-padding-top: 205px;
-    }
-
-    .achievements-section::before {
-        inset: 8% 0;
-        background-size: 115vw auto;
-        opacity: 0.2;
-    }
-
-    .award-entry {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 28px 0;
-    }
-
-    .award-image-frame {
-        width: min(100%, 430px);
-        height: clamp(190px, 58vw, 280px);
-    }
-
-    .award-copy h3 {
-        margin-bottom: 12px;
-        font-size: clamp(24px, 7vw, 34px);
-    }
-
-    .award-details {
-        gap: 9px;
-        font-size: clamp(14px, 4vw, 17px);
-    }
-
-    .award-details::before,
-    .award-details::after {
-        font-size: 25px;
-    }
-
-    .work-section {
-        min-height: auto;
-        padding: 48px 6% 60px;
-    }
-
-    .work-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .work-card {
-        padding: 10px;
-    }
-
-    .work-meta {
-        flex-wrap: wrap;
-        font-size: 14px;
-    }
-
-    .work-badge {
-        font-size: 9px;
-    }
+.award-entry:nth-child(1) .award-copy::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%2010.5h17v9a1%201%200%200%201-1%201h-15a1%201%200%200%201-1-1z%22/%3E%3Cpath%20d%3D%22M3.3%2010.5L2.6%206.4l17.6-3.2.7%203.9z%22/%3E%3Cpath%20d%3D%22M7.2%209.8l-.8-3.9M12%209.3l-.8-3.9M16.8%208.8l-.8-3.9%22/%3E%3C/svg%3E"); }
+.award-entry:nth-child(2) .award-copy::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7.5%203.5h9v6a4.5%204.5%200%200%201-9%200z%22/%3E%3Cpath%20d%3D%22M7.5%205H4.2v1.6a3.2%203.2%200%200%200%203.3%203.2M16.5%205h3.3v1.6a3.2%203.2%200%200%201-3.3%203.2%22/%3E%3Cpath%20d%3D%22M12%2014v4M9%2020.5h6M10%2018h4v2.5h-4z%22/%3E%3C/svg%3E"); }
+.award-entry:nth-child(3) .award-copy::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223.5%22%20y%3D%224%22%20width%3D%2217%22%20height%3D%2212%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M7%208.2h10M7%2011.4h6%22/%3E%3Ccircle%20cx%3D%2216.4%22%20cy%3D%2217.4%22%20r%3D%222.6%22/%3E%3Cpath%20d%3D%22M14.9%2019.6l-.9%202.4%202.4-1%202.4%201-.9-2.4%22/%3E%3C/svg%3E"); }
+.award-copy h3 {
+    margin-bottom: 20px;
+    font: 400 clamp(36px, 4.6vw, 64px)/1 var(--display); letter-spacing: .02em; color: var(--paper);
 }
-    .application-section {
-        padding: 42px 5% 54px;
-    }
+.award-details {
+    display: flex; align-items: center; gap: 16px;
+    font: 600 clamp(14px, 1.3vw, 17px)/1.5 var(--ui); letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold-soft);
+}
+.award-details::before { content: ""; flex: none; width: 34px; height: 1px; background: var(--gold); }
+.award-details::after { display: none; }
 
-    .application-card {
-        border-radius: 13px;
-    }
+/* ---------- work ---------- */
+/* Work styles arrange the film cards and their thumbnail links. */
+.work-section {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: clamp(80px, 10vw, 150px) var(--gutter);
+    background: radial-gradient(ellipse 50% 40% at 100% 0%, rgb(200 150 74 / 8%), transparent 70%), var(--bg);
+}
+.work-section::before {
+    content: ""; position: absolute; z-index: -1; top: 36px; right: -90px; width: 420px; height: 420px;
+    opacity: .07; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229.2%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%226.7%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2217.3%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2217.3%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%226.7%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.work-heading {
+    margin-bottom: clamp(36px, 5vw, 64px);
+    font: 400 clamp(54px, 7.4vw, 108px)/.95 var(--display); letter-spacing: .01em; color: var(--paper);
+}
+.work-heading::before {
+    content: "HIGHLY WATCHED"; margin-bottom: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229.2%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%226.7%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2217.3%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2217.3%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%226.7%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3C/svg%3E");
+}
+.work-divider { display: none; }
+.work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 5vw, 64px) clamp(24px, 3.5vw, 48px); }
+.work-card { min-width: 0; }
+.work-thumbnail-link {
+    position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+    background: #000; border: 1px solid var(--line-soft); box-shadow: 0 22px 44px rgb(0 0 0 / 50%);
+}
+.work-thumbnail-link img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    transition: transform .7s ease, filter .4s ease;
+}
+.work-thumbnail-link::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to top, rgb(0 0 0 / 50%), transparent 45%);
+}
+.work-thumbnail-link::after {
+    content: ""; position: absolute; z-index: 2; left: 50%; top: 50%;
+    width: 68px; height: 68px; border-radius: 50%;
+    background: rgb(168 35 43 / 92%) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23f4ecdc%22%20stroke%3D%22%23f4ecdc%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8.5%205.5v13l10.5-6.5z%22/%3E%3C/svg%3E") 54% 50% / 34px no-repeat;
+    box-shadow: 0 0 0 8px rgb(168 35 43 / 25%);
+    transform: translate(-50%, -50%) scale(.82); opacity: 0;
+    transition: opacity .3s ease, transform .3s ease;
+}
+.work-thumbnail-link:hover img, .work-thumbnail-link:focus-visible img { transform: scale(1.04); filter: brightness(1.08); }
+.work-thumbnail-link:hover::after, .work-thumbnail-link:focus-visible::after { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+/* Media queries apply alternate styles at selected screen sizes or device settings. */
+@media (hover: none) {
+    .work-thumbnail-link::after { opacity: .95; transform: translate(-50%, -50%) scale(.8); }
+}
+.work-meta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 6px 18px; margin-top: 20px; }
+.work-title { font: 400 clamp(32px, 3.2vw, 44px)/1 var(--display); letter-spacing: .03em; color: var(--paper); }
+.work-category { font: 600 13px/1 var(--ui); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.work-badge {
+    margin-left: auto; padding: 5px 11px; border: 1px solid var(--red);
+    font: 600 12px/1 var(--ui); letter-spacing: .2em; color: #e6a3a8;
+}
+.work-episode { margin-top: 8px; font: 400 15px/1.4 var(--sans); color: var(--muted); }
+.work-card hr { display: none; }
 
-    .application-form {
-        padding: 24px 18px;
-    }
+/* ---------- application ---------- */
+/* Application styles control the form section and its surrounding panel. */
+.application-section {
+    position: relative; padding: clamp(80px, 10vw, 150px) var(--gutter);
+    background:
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgb(168 35 43 / 20%), transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 100%, rgb(200 150 74 / 8%), transparent 70%),
+        #0d0808;
+}
+.application-card {
+    position: relative; width: min(100%, 800px); margin: 0 auto; overflow: hidden;
+    background: #130e0d; border: 1px solid rgb(168 35 43 / 50%);
+    box-shadow: 0 40px 90px rgb(0 0 0 / 50%);
+}
+.application-card::before { content: ""; display: block; height: 30px; background: var(--clap); border-bottom: 1px solid rgb(168 35 43 / 50%); }
+.application-heading { padding: clamp(36px, 5vw, 54px) 24px 6px; text-align: center; }
+.application-heading h2 {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px;
+    font: 400 clamp(46px, 7vw, 76px)/1 var(--display); letter-spacing: .03em; color: var(--paper);
+}
+.application-heading h2 span {
+    flex: none; width: 40px; height: 40px; font-size: 0; overflow: hidden;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3.5%2010.5h17v9a1%201%200%200%201-1%201h-15a1%201%200%200%201-1-1z%22/%3E%3Cpath%20d%3D%22M3.3%2010.5L2.6%206.4l17.6-3.2.7%203.9z%22/%3E%3Cpath%20d%3D%22M7.2%209.8l-.8-3.9M12%209.3l-.8-3.9M16.8%208.8l-.8-3.9%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.application-heading p {
+    margin-top: 12px; font: 600 14px/1.4 var(--ui); letter-spacing: .42em; color: var(--gold);
+}
+/* Form styles arrange the fields into columns and style their controls. */
+.application-form {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px;
+    padding: clamp(28px, 5vw, 48px);
+}
+.application-form > :nth-child(n+6) { grid-column: 1 / -1; }
+.application-field { margin-bottom: 24px; min-width: 0; }
+.application-field > label, .application-field legend {
+    display: block; margin-bottom: 10px;
+    font: 600 14px/1.3 var(--ui); letter-spacing: .18em; text-transform: uppercase; color: var(--paper-dim);
+}
+.required-mark { color: var(--red-hot); }
+.application-form input[type="text"], .application-form input[type="tel"],
+.application-form input[type="number"], .application-form textarea {
+    display: block; width: 100%; min-height: 54px; padding: 13px 16px;
+    border: 1px solid rgb(238 229 211 / 17%); border-radius: 2px; outline: none;
+    background: #0d0a09; color: var(--paper); font: 400 17px/1.4 var(--sans);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.application-form textarea { min-height: 140px; resize: vertical; }
+.application-form ::placeholder { color: #756b5f; }
+.application-form input:focus, .application-form textarea:focus {
+    border-color: var(--gold); box-shadow: 0 0 0 3px rgb(200 150 74 / 14%);
+}
+.application-form [aria-invalid="true"] { border-color: var(--red-hot); }
+.application-field fieldset { min-width: 0; border: 0; }
+.application-options { display: flex; flex-wrap: wrap; gap: 14px; }
+.application-options label {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; cursor: pointer;
+    border: 1px solid rgb(238 229 211 / 17%); font: 500 17px/1 var(--sans); color: var(--paper);
+    transition: border-color .2s, background .2s;
+}
+.application-options label:hover { border-color: var(--gold); }
+.application-options label:has(input:checked) { border-color: var(--red-hot); background: rgb(168 35 43 / 16%); }
+.application-options input { width: 18px; height: 18px; accent-color: var(--red-hot); }
+.field-error { display: block; margin-top: 6px; font-size: 14px; color: #f0a0a6; }
+.application-submit {
+    display: grid; place-items: center; width: 100%; min-height: 62px; margin-top: 6px;
+    border: 1px solid var(--red-hot); border-radius: 2px; background: var(--red); color: var(--paper);
+    font: 700 19px/1 var(--ui); letter-spacing: .34em; cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.application-submit:hover:not(:disabled) { background: var(--red-hot); transform: translateY(-2px); }
+.application-submit:disabled { cursor: wait; opacity: .8; }
+.application-submit.is-success {
+    width: 66px; min-height: 66px; margin-inline: auto; border-radius: 50%;
+    background: transparent; cursor: default; animation: confirmation-pop 420ms ease both;
+}
+.application-submit svg { width: 42px; height: 42px; overflow: visible; }
+.application-submit svg path {
+    fill: none; stroke: var(--red-hot); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw-check 460ms 120ms ease forwards;
+}
+.application-status { margin-top: 16px; color: #f0a0a6; text-align: center; font-size: 15px; line-height: 1.5; }
+.application-status:empty { display: none; }
+.application-status.is-success { color: var(--gold-soft); font-size: 18px; font-weight: 600; }
+@keyframes draw-check { to { stroke-dashoffset: 0; } }
+@keyframes confirmation-pop { from { transform: scale(.72); opacity: .25; } to { transform: scale(1); opacity: 1; } }
 
-    .application-field {
-        margin-bottom: 20px;
-    }
+/* ---------- contact ---------- */
+/* Contact styles set the spacing and background around the social links. */
+.contact-section { padding: clamp(80px, 10vw, 150px) var(--gutter); background: var(--bg); }
+.contact-card {
+    position: relative; width: min(100%, 1000px); margin: 0 auto; text-align: center;
+    padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 64px);
+    border: 1px solid var(--line);
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgb(168 35 43 / 16%), transparent 70%), #0e0b0a;
+}
+.contact-card::before {
+    content: ""; display: block; width: 54px; height: 54px; margin: 0 auto 22px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23c8964a%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229.2%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%226.7%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2217.3%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2217.3%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%226.7%22%20cy%3D%2212%22%20r%3D%221.7%22/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.contact-title {
+    font: 400 clamp(60px, 11vw, 148px)/.9 var(--display); letter-spacing: .02em; color: var(--paper);
+}
+.contact-subtitle {
+    margin: 22px 0 clamp(28px, 4vw, 44px);
+    font: italic 400 clamp(19px, 2.3vw, 27px)/1.5 var(--serif); color: var(--paper-dim);
+}
+.contact-divider {
+    height: 1px; margin: 0 auto clamp(30px, 4.5vw, 52px); border: 0;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.contact-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.contact-link {
+    display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 30px 16px;
+    border: 1px solid var(--line-soft); background: #110d0c; color: var(--paper); text-decoration: none;
+    font: 600 18px/1 var(--ui); letter-spacing: .24em; text-transform: uppercase;
+    transition: border-color .25s ease, background .25s ease, transform .25s ease;
+}
+.contact-link:hover, .contact-link:focus-visible {
+    border-color: var(--red-hot); background: rgb(168 35 43 / 14%); transform: translateY(-4px);
+}
+.contact-icon { width: 38px; height: 38px; color: var(--gold); }
+.contact-sparkle { display: none; }
 
-    .application-field > label,
-    .application-field legend {
-        font-size: 16px;
+/* ---------- tablet / mobile ---------- */
+@media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-portrait-frame { justify-self: start; width: min(100%, 420px); margin-left: 16px; }
+    .story-content { grid-template-columns: 1fr; }
+    .story-aside { position: static; }
+    .story-visual { max-width: 520px; }
+    .award-entry, .award-entry:nth-child(even) { grid-template-columns: 1fr; gap: 28px; }
+    .award-entry:nth-child(even) .award-image-frame { order: 0; }
+}
+@media (max-width: 700px) {
+    .about-section { grid-template-columns: 1fr; gap: 28px; }
+    .story-link { justify-self: start; }
+}
+@media (max-width: 860px) {
+    :root { --header-h: 66px; }
+    .logo img { width: 40px; height: 40px; }
+    .logo span { font-size: 15px; letter-spacing: .16em; }
+    .nav-toggle { display: inline-flex; }
+    nav {
+        position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch;
+        gap: 0; padding: 8px var(--gutter) 22px;
+        background: #0a0908; border-bottom: 1px solid var(--line);
     }
+    header.menu-open nav { display: flex; }
+    nav a { padding: 17px 2px; border-bottom: 1px solid var(--line-soft); font-size: 17px; border: 1px solid transparent}
+    nav a::after { display: none; }
+    nav a[href="#application-form"] { margin: 18px 0 0; text-align: center; }
+}
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    .hero-copy::before, .awards-list::before, .work-heading::before { letter-spacing: .2em; font-size: 12px; }
+    .hero-copy h1 { font-size: clamp(96px, 30vw, 150px); }
+    .hero-portrait-frame { margin-left: 12px; margin-right: 12px; width: calc(100% - 24px); }
+    .journey-table th, .journey-table td { padding: 14px 16px; }
+    .journey-table th { width: 42%; font-size: 12px; letter-spacing: .14em; }
+    .story-text p::first-letter { font-size: 74px; margin-right: 10px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-meta { display: flex; flex-wrap: wrap; }
+    .application-form { grid-template-columns: 1fr; }
+    .application-form > :nth-child(n+5) { grid-column: auto; }
+    .award-details { flex-wrap: wrap; }
+    .contact-links { grid-template-columns: 1fr; gap: 12px; }
+    .contact-link { flex-direction: row; justify-content: flex-start; gap: 20px; padding: 18px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 </style>
 </head>
 <body>
+<!-- Site header: contains the brand and the main navigation links. -->
 <header>
     <div class="logo">
     <img src="img/channel%20logo.jpeg" alt="Satyakranti Darshan logo">
     <span>Satyakranti_Darshan</span>
 </div>
-</a>
-    <nav aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="site-nav" aria-label="Main navigation">
         <a href="#about">About Me</a>
-        <a href="#achievements">Achievements</a>
+        <a href="#achievements">Achievement</a>
         <a href="#my-work">My Work</a>
          <a href="#application-form">Application</a>
-        <a href="#contact-information">Contact Information</a>
+        <a href="#contact-information">Contact Info</a>
     </nav>
 </header>
+<!-- Main introduction area: presents the name, short description, and portrait. -->
 <main class="hero" id="home">
-    <section class="hero-copy" aria-label="Introduction">
+        <!-- Introductory text shown beside the hero portrait. -->
+<section class="hero-copy" aria-label="Introduction">
         <h1>Amit More</h1>
         <p class="hero-founder">The Founder of <strong>Satyakranti Dharshan.</strong></p>
         <p class="hero-description">Believing in converting thoughts into stories - when words fall apart then visuals speaks.</p>
     </section>
     <div class="hero-portrait-frame">
-        <svg viewBox="0 0 500 460" preserveAspectRatio="none" role="img" aria-labelledby="portrait-title">
-            <title id="portrait-title">Amit More</title>
-            <defs>
-                <clipPath id="portrait-clip" clipPathUnits="userSpaceOnUse">
-                    <path d="M 18 150 C 22 103, 66 45, 116 22 C 156 4, 189 20, 226 43 C 255 61, 278 63, 310 48 C 355 27, 392 23, 426 40 C 468 61, 491 105, 490 157 C 489 216, 476 280, 454 333 C 430 390, 393 432, 348 445 C 309 456, 270 440, 224 425 C 176 408, 128 382, 88 345 C 50 310, 25 266, 15 220 C 10 194, 11 171, 18 150 Z" />
-                </clipPath>
-            </defs>
-            <image href="img/hero%20image.jpeg" x="0" y="0" width="500" height="460" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)" />
-            <path d="M 18 150 C 22 103, 66 45, 116 22 C 156 4, 189 20, 226 43 C 255 61, 278 63, 310 48 C 355 27, 392 23, 426 40 C 468 61, 491 105, 490 157 C 489 216, 476 280, 454 333 C 430 390, 393 432, 348 445 C 309 456, 270 440, 224 425 C 176 408, 128 382, 88 345 C 50 310, 25 266, 15 220 C 10 194, 11 171, 18 150 Z" fill="none" stroke="#050505" stroke-width="8" stroke-linejoin="round" />
-            <path d="M 18 150 C 22 103, 66 45, 116 22 C 156 4, 189 20, 226 43 C 255 61, 278 63, 310 48 C 355 27, 392 23, 426 40 C 468 61, 491 105, 490 157 C 489 216, 476 280, 454 333 C 430 390, 393 432, 348 445 C 309 456, 270 440, 224 425 C 176 408, 128 382, 88 345 C 50 310, 25 266, 15 220 C 10 194, 11 171, 18 150 Z" fill="none" stroke="#d5b45e" stroke-width="2" stroke-linejoin="round" />
-        </svg>
+        <img src="img/hero%20image.jpeg" alt="Amit More">
     </div>
 </main>
+<div class="filmstrip" aria-hidden="true"></div>
+<!-- About section: shows production details and the short introduction panel. -->
 <section class="about-section" id="about" aria-labelledby="journey-title">
-    <div class="journey-photo-frame">
-        <img src="img/my%20jouney%20image.jpeg" alt="Amit More">
-    </div>
     <div class="journey-info">
         <div class="journey-frame">
             <h2 id="journey-title" class="visually-hidden">My Journey</h2>
             <table class="journey-table">
                 <tbody>
-                    <tr><th scope="row"><span aria-hidden="true">❧</span>Name</th><td>Amit Hanmant More</td></tr>
-                    <tr><th scope="row"><span aria-hidden="true">❧</span>Age</th><td>43</td></tr>
-                    <tr><th scope="row"><span aria-hidden="true">❧</span>Status</th><td>Married</td></tr>
-                    <tr><th scope="row"><span aria-hidden="true">❧</span>Children</th><td>Two daughte rs</td></tr>
-                    <tr><th scope="row"><span aria-hidden="true">❧</span>Birth place</th><td>Solapur</td></tr>
-                    <tr><th scope="row"><span aria-hidden="true">❧</span>Birth date</th><td>23 June 1983</td></tr>
+                    <tr><th scope="row">Production</th><td>Satyakranti Darshan</td></tr>
+                    <tr><th scope="row">Director</th><td>Amit More</td></tr>
+                    <tr><th scope="row">Language</th><td>Marathi</td></tr>
+                    <tr><th scope="row">Genre</th><td>Social drama</td></tr>
+                    <tr><th scope="row">Roles</th><td>Writer · Director · Actor</td></tr>
                 </tbody>
             </table>
+            <blockquote class="slate-quote">
+                <p lang="mr">“चित्रपट हा एक आरसा आहे”</p>
+                <footer>A film is a mirror</footer>
+            </blockquote>
         </div>
-        <a class="story-link" href="#story">STORY......</a>
     </div>
+    <a class="story-link" href="#story">STORY......</a>
 </section>
+<!-- Story section: contains the longer biography and related image. -->
 <section class="story-placeholder" id="story" aria-labelledby="story-title">
     <div class="story-content">
-        <h2 id="story-title">Story</h2>
-        <div class="story-rule" aria-hidden="true"></div>
-        <p>His professional life has two different dimensions, which he explained beautifully when asked whether his main profession was acting or working in the medical field.
+        <div class="story-aside">
+            <h2 id="story-title">Story</h2>
+            <div class="story-rule" aria-hidden="true"></div>
+            <img class="story-visual" src="img/bg-story-blended.jpeg" alt="">
+        </div>
+        <div class="story-text">
+        <p>For Amit H. More, professional life carries two distinct meanings. He describes them through the Marathi expressions उपजीविका and जीविका. The former represents the means through which one fulfils life's essential needs, while the latter, in his personal interpretation, represents the pursuit in which one's heart and soul are deeply invested.
 
-According to him, there are two things: **????????** and **??????**. He explained, "????????" (the means of earning a livelihood to fulfil one's basic needs) is the reason he works in the medical field. It helps him fulfil his responsibilities and take care of necessities such as his house and other expenses. However, **??????** (something in which one's heart and soul are deeply involved) is the film industry. For him, filmmaking is much more than a profession; it is something to which his life and passion are deeply connected.
+His association with the medical field fulfils the practical necessities of life, while cinema belongs to a different dimension of his identity. It is the creative world to which he feels deeply connected and through which he finds an opportunity to express his thoughts, perspectives and imagination.
 
-One of the most distinctive aspects of his creative work is his perspective on women. Although men were considered dominant in the past, his projects and writings portray women as dominant. His belief is that women were, are and will always remain dominant. He explained this through a beautiful example: everything has emerged from the Earth, and the Earth itself is considered a woman, a mother. He believes that there are several examples in nature and society that demonstrate the power and importance of women. This perspective is reflected in the themes and characters of his creative projects.
+A Perspective Shaped by Women
 
-His connection with the film industry began during childhood. Whenever he watched movies, he noticed that the main characters were always portrayed as powerful and dominant. They faced numerous challenges, participated in difficult situations and games, yet remained strong and never gave up. This portrayal fascinated him, and he gradually developed a desire to become someone like those characters. For him, movies were not just a source of entertainment; they also became a source of संस्कार (values, teachings and life lessons) that motivated him to move forward.
+One of the defining aspects of his creative thinking is his inclination towards women-centric writing. His stories and creative projects reflect his belief that women have always held, and will continue to hold, a position of significance and dominance.
 
-His writing journey began with something deeply personal. He initially started writing letters and poems for his beloved. What began as an expression of affection gradually developed into a passion for writing. Interestingly, when he was in the seventh standard, he wrote a play titled **"Bhitraa Vidhushak."** The play was staged at Bal Gandharva in Pune, where he received appreciation from the renowned actor Dr. Shriram Lagoo. As a gesture of appreciation, Dr. Lagoo gifted him ₹100. Although ₹100 might seem like a small amount today, it was a significant sum at that time. That appreciation became a memorable moment in his early creative journey.
+He draws an interesting parallel between women and the Earth. Life emerges from the Earth, which is often regarded as a mother figure. For him, this connection represents the enduring importance of women. His perspective goes beyond simply placing female characters at the centre of a story; it reflects a broader belief about their place in existence and society.
 
-As his interest in acting grew, he decided to join acting classes and attended them for six months. However, he was not completely satisfied with his teacher's teaching methods. To explain his approach towards learning, he drew a comparison with Lord Krishna, who had several gurus but ultimately recognised himself as his own guru. Similarly, he realised that he needed to explore and learn acting in his own way.
+The Early Influence of Cinema
 
-He began studying acting independently by watching movies. He expressed this thought through the phrase, **"माझ्यावर संस्कार मोहिनी केले आहे तर माझा गुरु सुद्धा मूवी असणार."** (Since movies have had such a powerful influence on me, movies themselves will be my teachers.)
+His fascination with cinema began during childhood. Whenever he watched films, he found himself drawn towards the central characters, particularly those who faced challenges, undertook difficult tasks and demonstrated strength and determination.
 
-What makes his learning approach interesting is that he does not limit himself to observing only the lead actors. While audiences generally praise and appreciate the main actors, he pays attention to the supporting and side actors as well. He believes that everyone has something to teach. He carefully observes the performances of actors he admires and learns from the people whose acting he genuinely loves. For him, learning is not restricted to a classroom or a particular teacher; it can happen through observing anyone who performs well.
+These characters became sources of inspiration for him. He admired their journeys and wanted to develop qualities similar to those he observed on screen. Beyond entertainment, he believes films also left lasting संस्कार (values and impressions) on him, influencing the way he perceived life and its possibilities.
 
-With time, he developed a desire to write and create his own short film. To turn this dream into reality, he formed a team and began working on his project. Unfortunately, one of the DOPs (Directors of Photography) cheated him, and the money he had invested in the project went to waste. It was a major setback, as all the money he had put into the project was lost.
+His initial steps into writing were equally personal. He began expressing himself through letters and poems written for someone he deeply cared about. What started as personal expression gradually developed into an interest in creating stories and bringing them to life.
 
-However, instead of abandoning his team and his passion, he decided to start acting classes. He began teaching acting to the very members who were part of his project. Despite putting in his time and effort, he did not earn even a single rupee from those classes. His intention was to help his team members learn and improve their acting skills rather than earn money from them.
+His First Play and an Early Recognition
 
-When asked to describe cinema in just one sentence, he gave a very meaningful answer: **"चित्रपट हा एक आरसा आहे."** (A film is a mirror.)
+While studying in the seventh standard, he wrote a play titled Bhitraa Vidhushak. The play was subsequently presented at Bal Gandharva in Pune, marking an important early experience in his creative journey.
 
-But why does he consider a film a mirror? According to him, cinema can be an individual's mirror, a social mirror or even a national mirror. Whether it is a pornographic film, a social film or a film belonging to another genre, different elements such as love, suspense and emotions find their place within cinema. Every film reflects something, whether it is an individual's thoughts, society's reality or a nation's condition. Even fictional films can act as mirrors of the future by presenting possibilities of what may come.
+The presentation received appreciation from the renowned theatre and film personality Dr. Shriram Lagoo. As a gesture of encouragement, Dr. Lagoo gifted him ₹100. For a young student beginning to explore his creative abilities, this recognition became a memorable milestone.
 
-He further explained this idea through a thought-provoking question: **"तुम्हाला चित्रपट भावतो म्हणजे काय? तुम्हाला मनातले प्रतिबिंब दिसते त्या चित्रपटामध्ये."** (What does it mean when a film touches you? It means you see a reflection of what is inside your own mind in that film.)
+Learning Acting Through Observation
 
-This, according to him, is the reason cinema connects with people. They find something familiar in the story, characters or emotions being portrayed. That is why he believes **चित्रपट हा एक आरसा आहे** (a film is a mirror).
+With an interest in developing his acting abilities, he enrolled in acting classes and attended them for six months. However, he eventually felt that the teaching approach did not fully satisfy his expectations.
 
-His ambitions are not limited to making films or gaining recognition in the industry. He has set a very high goal for himself. He believes that he will not feel completely satisfied until he receives an Oscar award. For him, the Oscar represents a dream and a level of achievement he wishes to reach through his work.
+Rather than limiting his learning to formal training, he chose to explore acting independently through cinema.
 
-However, the journey towards this dream has not been easy. One of the biggest challenges he continues to face is gaining his family's acceptance of his career in filmmaking, especially because he has been pursuing it without earning money from his projects. This lack of financial stability has also affected his professional opportunities. Producers and sponsors hesitate to trust his team because they have not yet completed any major project. Similarly, attracting good actors to his films has been difficult.
+He gradually developed his own approach to learning acting through observation. Rather than limiting himself to formal training, he began treating cinema as his classroom. He carefully observed not only leading actors but also supporting performers, believing that every actor brings something valuable to learn from. For him, films became an important source of inspiration and a continuous learning experience.
 
-Despite these challenges, his journey has also brought him something worth being proud of. Initially, only one person agreed to join him and work without payment. Gradually, as time passed, more people joined his project. Today, the number has reached **17 people**, all of whom are working with him without expecting payment.
+From Learning to Sharing Knowledge
 
-He takes great pride in this progress and, most importantly, in the people who continue to support him despite the uncertainties. Although financial support and recognition are still challenges, the growing number of people standing beside him gives him a reason to keep moving forward.
+As his understanding of acting developed, his interest gradually extended towards creating his own short films and working with like-minded individuals. He began bringing together people who shared an interest in acting and filmmaking.
 
-His journey is therefore not just about becoming an actor, writer or filmmaker. It is about following a passion that began in childhood, learning independently, facing setbacks, teaching others, building a team and continuing to pursue a dream despite the absence of immediate rewards. For him, the film industry is not simply a way to earn a living; it is the **जीविका** in which his heart is deeply involved.</p>
+His involvement in acting training also became an opportunity to share his knowledge and observations with others. Through acting sessions, he works with aspiring performers, sharing his understanding of performance and helping them explore their abilities.
+
+What began as an individual interest in learning gradually developed into a collaborative creative environment. The team associated with his projects continued to grow, eventually bringing together 17 individuals who shared an interest in his creative pursuits.
+
+Cinema: A Mirror of Life
+
+When asked to define cinema in a single sentence, his response was clear:
+
+"Film एक आरसा आहे." — A film is a mirror.
+
+He believes that cinema can reflect an individual, society or even an entire nation. Depending on the subject and its treatment, a film can become a reflection of personal experiences, social realities or the direction in which the future may be heading.
+
+For him, the connection between a film and its audience comes from recognition. A viewer may find a reflection of their own thoughts, experiences or understanding of life within a story. This is what makes a film meaningful to them.
+
+He also believes that even fictional cinema can serve as a mirror of the future, presenting possibilities and perspectives that may not yet exist in reality.
+
+This understanding of cinema reveals how he approaches filmmaking—not simply as a form of entertainment, but as a medium capable of reflecting human experiences and the world around us.
+
+An Ongoing Creative Journey
+
+Amit H. More continues to explore his creative interests through writing, acting and filmmaking. Alongside developing his own creative projects, he shares his understanding of performance through acting sessions and encourages others to discover their potential.
+
+His approach remains rooted in observation, continuous learning and the belief that inspiration can be found in every performer and every story.
+
+For him, cinema is much more than a profession. It is a medium of expression, a source of learning and a reflection of life itself. His journey continues to evolve through the stories he wishes to tell, the performances he studies and the creative possibilities he seeks to explore.
+
+        </p>
         <a class="story-return" href="#about">← About Me</a>
+        </div>
     </div>
 </section>
+<!-- Achievements section: displays award images and their descriptions. -->
 <section class="achievements-section" id="achievements" aria-label="Achievements">
     <div class="awards-list">
         <article class="award-entry">
@@ -1369,7 +791,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
             </div>
         </article>
         <article class="award-entry">
-            <div class="award-image-frame"><img src="img/nomination%20image.jpeg" alt="Maharashtra Excellence and Vision Award recognition"></div>
+            <div class="award-image-frame is-document"><img src="img/nomination%20image.jpeg" alt="Maharashtra Excellence and Vision Award recognition"></div>
             <div class="award-copy">
                 <h3>MAHARASHTRA EXCELLENCE AND VISION AWARD - KALA PURASKAR</h3>
                 <p class="award-details">2026 | Sanskriti Foundation, Pandharpur</p>
@@ -1377,6 +799,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         </article>
     </div>
 </section>
+<!-- Work section: links film thumbnails to their videos. -->
 <section class="work-section" id="my-work" aria-labelledby="work-heading">
     <div class="work-content">
         <h2 class="work-heading" id="work-heading">SHORT FILMS &amp; SERIES</h2>
@@ -1418,13 +841,19 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
     </div>
 </section>
 
+<!-- Application section: introduces the acting application form. -->
 <section class="application-section" id="application-form" aria-labelledby="application-title">
     <div class="application-card">
         <div class="application-heading">
-            <h2 id="application-title"><span aria-hidden="true">??</span> ACTING CLASSES</h2>
+            <h2 id="application-title"><span aria-hidden="true">✦</span> ACTING CLASSES</h2>
             <p>REGISTRATION FORM</p>
         </div>
-        <form class="application-form" id="acting-registration" data-submit-url="https://script.google.com/macros/s/AKfycbzL1ND7hlc7b6H2fUhSjJ840jpdb5vzUkLLs6vemuq7IUk_A5Jrl502XRzcuLq0V9JT/exec" novalidate>
+        <!-- The form gathers an application and sends it to its configured endpoint. -->
+        <form class="application-form" id="acting-registration" data-submit-url="https://script.google.com/macros/s/AKfycbzFa9PgFUcW92FAyR6S83nZcUmicu1_LXz9xOMZf4s95WXsNu-fxMQ213_9I5eIe0vk/exec" novalidate>
+            <div style="position:absolute; left:-9999px;" aria-hidden="true">
+  <label for="website">Leave this field empty</label>
+  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+</div> 
             <div class="application-field">
                 <label for="applicant-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
                 <input id="applicant-name" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required aria-describedby="name-error">
@@ -1465,6 +894,8 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         </form>
     </div>
 </section>
+<div class="filmstrip" aria-hidden="true"></div>
+<!-- Contact section: provides social links and contact information. -->
 <section class="contact-section" id="contact-information" aria-labelledby="contact-title">
     <div class="contact-card">
         <h2 class="contact-title" id="contact-title">GET IN TOUCH</h2>
@@ -1484,11 +915,14 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
                 <span>Instagram</span>
             </a>
         </div>
-        <span class="contact-sparkle" aria-hidden="true">?</span>
+        <span class="contact-sparkle" aria-hidden="true">✦</span>
     </div>
 </section>
+<div class="filmstrip" aria-hidden="true"></div>
+<!-- Script: adds form validation, submission, or menu behavior. -->
 <script>
 (() => {
+    // Find the form controls that this script needs to validate and update.
     const form = document.getElementById('acting-registration');
     const submitButton = document.getElementById('application-submit');
     const status = document.getElementById('application-status');
@@ -1503,6 +937,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         experience: 'Choose Yes or No.'
     };
 
+    // These helpers find the right error message and show or clear it.
     const errorFor = (control) => document.getElementById(control.getAttribute('aria-describedby'));
     const setError = (control, message) => {
         const output = errorFor(control);
@@ -1510,6 +945,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         if (control.type !== 'radio') control.setAttribute('aria-invalid', message ? 'true' : 'false');
     };
 
+    // Check that the phone number and age are within the accepted ranges.
     const validateContactFields = () => {
         const digits = phone.value.replace(/\D/g, '');
         const phoneError = digits.length < 10 || digits.length > 15 ? messages['applicant-mobile'] : '';
@@ -1520,6 +956,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         return !phoneError && !ageError;
     };
 
+    // Show a helpful message when the browser finds an invalid field.
     form.addEventListener('invalid', (event) => {
         const control = event.target;
         if (control.name === 'actedBefore') {
@@ -1529,6 +966,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         if (messages[control.id]) setError(control, messages[control.id]);
     }, true);
 
+    // Update messages as the visitor edits the form.
     form.addEventListener('input', (event) => {
         const control = event.target;
         if (control.name === 'actedBefore') {
@@ -1541,6 +979,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         status.classList.remove('is-success');
     });
 
+    // Validate the full form, then send it to the configured service.
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         status.textContent = '';
@@ -1560,7 +999,7 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
         }
 
         submitButton.disabled = true;
-        submitButton.textContent = 'SENDING�';
+        submitButton.textContent = 'SENDING...';
         try {
             const response = await fetch(endpoint, {
     method: 'POST',
@@ -1584,6 +1023,21 @@ His journey is therefore not just about becoming an actor, writer or filmmaker. 
             status.textContent = 'We could not submit your application. Please try again.';
         }
     });
+})();
+</script>
+<!-- Script: adds form validation, submission, or menu behavior. -->
+<script>
+(() => {
+    // This script opens and closes the compact navigation menu.
+    const header = document.querySelector('header');
+    const toggle = header.querySelector('.nav-toggle');
+    const setOpen = (open) => {
+        header.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
+    header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 })();
 </script>
 </body>
