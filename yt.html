@@ -220,7 +220,7 @@ nav a[href="#application-form"]:hover {
 
 .hero-portrait-frame {
     position: relative; justify-self: end;
-    width: min(100%, 470px); aspect-ratio: 4 / 5;
+    width: min(100%, 470px); aspect-ratio: 1164 / 1351;
 }
 .hero-portrait-frame img {
     display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
@@ -289,8 +289,8 @@ nav a[href="#application-form"]:hover {
     justify-self: start;
     align-self: start;
     gap: 14px;
-    transform: translate(-165px);
-    margin-top: 0;
+    transform: none;
+    margin: 20px 0 0;
     padding: 15px 26px;
     border: 1px solid var(--gold);
     color: var(--paper);
@@ -299,8 +299,8 @@ nav a[href="#application-form"]:hover {
     text-decoration: none;
     transition: background .25s ease, color .25s ease;
     background: transparent;
-appearance: none;
-cursor: pointer;
+    appearance: none;
+    cursor: pointer;
 }
 .story-placeholder[hidden] {
     display: none !important;
@@ -615,6 +615,9 @@ cursor: pointer;
 @media (max-width: 1000px) {
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-portrait-frame { justify-self: start; width: min(100%, 420px); margin-left: 16px; }
+    .about-section { grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(28px, 4vw, 40px); }
+    .journey-info { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; }
+    .story-link { grid-column: 1; grid-row: 2; justify-self: start; margin: 0; transform: none; max-width: 100%; box-sizing: border-box; }
     .story-content { grid-template-columns: 1fr; }
     .story-aside { position: static; }
     .story-visual { max-width: 520px; }
@@ -623,17 +626,9 @@ cursor: pointer;
 }
 @media (max-width: 700px) {
     .about-section {
-        grid-template-columns: 1fr;
         gap: 28px;
     }
 
-    .story-link {
-        justify-self: start;
-        transform: none;
-        margin-left: 0;
-        max-width: 100%;
-        box-sizing: border-box;
-    }
 }
 
 @media (max-width: 860px) {
