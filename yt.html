@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<script>
+if (window.matchMedia('(max-width: 860px)').matches) {
+    document.documentElement.dataset.mobileApp = 'true';
+    document.documentElement.dataset.mobileView = 'home';
+}
+</script>
 <style>
 :root {
     --bg: #0a0908;
@@ -175,6 +181,12 @@ nav a[href="#application-form"]:hover {
     display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
     border: 1px solid var(--line); background: transparent; color: var(--paper); cursor: pointer;
 }
+.mobile-view-back {
+    display: none; align-items: center; gap: 8px; margin: 0 var(--gutter) 24px;
+    padding: 13px 18px; border: 1px solid var(--gold); background: #110d0c; color: var(--paper);
+    font: 600 15px/1 var(--ui); letter-spacing: .16em; text-transform: uppercase; cursor: pointer;
+}
+.mobile-home-nav { display: none; }
 
 /* ---------- film strip divider ---------- */
 .filmstrip {
@@ -663,6 +675,38 @@ nav a[href="#application-form"]:hover {
 }
     nav a::after { display: none; }
     nav a[href="#application-form"] { margin: 18px 0 0; text-align: center; }
+
+    .mobile-home-nav {
+        position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%; gap: 12px; padding: 28px var(--gutter) 40px; background: var(--bg-2);
+    }
+    .mobile-home-nav a {
+        display: flex; align-items: center; justify-content: center; min-height: 56px;
+        padding: 14px 16px; border: 1px solid var(--line); background: #110d0c; color: var(--paper);
+        font: 600 15px/1 var(--ui); letter-spacing: .18em; text-align: center; text-decoration: none;
+        text-transform: uppercase; transition: border-color .25s ease, background .25s ease, color .25s ease;
+    }
+    .mobile-home-nav a:hover, .mobile-home-nav a:focus-visible {
+        border-color: var(--gold); background: rgb(200 150 74 / 12%); color: var(--gold-soft);
+    }
+    .mobile-home-nav a[href="#application-form"] {
+        margin: 0; padding: 14px 16px; border: 1px solid var(--line); color: var(--paper);
+    }
+    .mobile-home-nav a:last-child { grid-column: 1 / -1; }
+    .mobile-view-back { display: inline-flex; }
+    .mobile-view-back[hidden] { display: none !important; }
+    html[data-mobile-app="true"] .filmstrip { display: none; }
+    html[data-mobile-app="true"][data-mobile-view="home"] [data-mobile-screen]:not([data-mobile-screen="home"]),
+    html[data-mobile-app="true"][data-mobile-view="about"] [data-mobile-screen]:not([data-mobile-screen="about"]),
+    html[data-mobile-app="true"][data-mobile-view="achievements"] [data-mobile-screen]:not([data-mobile-screen="achievements"]),
+    html[data-mobile-app="true"][data-mobile-view="work"] [data-mobile-screen]:not([data-mobile-screen="work"]),
+    html[data-mobile-app="true"][data-mobile-view="application"] [data-mobile-screen]:not([data-mobile-screen="application"]),
+    html[data-mobile-app="true"][data-mobile-view="contact"] [data-mobile-screen]:not([data-mobile-screen="contact"]) {
+        display: none !important;
+    }
+    html[data-mobile-app="true"][data-mobile-view]:not([data-mobile-view="home"]) .mobile-view-back {
+        display: inline-flex;
+    }
 }
 @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -679,6 +723,8 @@ nav a[href="#application-form"]:hover {
     .award-details { flex-wrap: wrap; }
     .contact-links { grid-template-columns: 1fr; gap: 12px; }
     .contact-link { flex-direction: row; justify-content: flex-start; gap: 20px; padding: 18px 22px; }
+    .mobile-home-nav { grid-template-columns: 1fr; }
+    .mobile-home-nav a:last-child { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -707,17 +753,18 @@ nav a[href="#application-form"]:hover {
     <img src="img/channel%20logo.jpeg" alt="Satyakranti Darshan logo">
     <span>Satyakranti_Darshan</span>
 </div>
+    <button class="mobile-view-back" type="button" hidden>← Back to Home</button>
     <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="site-nav" aria-label="Main navigation">
-        <a href="#about">About Me</a>
+        <a href="#about">About </a>
         <a href="#achievements">Achievement</a>
-        <a href="#my-work">My Work</a>
+        <a href="#my-work">Projects</a>
          <a href="#application-form">Application</a>
         <a href="#contact-information">Contact Info</a>
     </nav>
 </header>
 <!-- Main introduction area: presents the name, short description, and portrait. -->
-<main class="hero" id="home">
+<main class="hero" id="home" data-mobile-screen="home">
         <!-- Introductory text shown beside the hero portrait. -->
 <section class="hero-copy" aria-label="Introduction">
         <h1>Amit More</h1>
@@ -728,9 +775,16 @@ nav a[href="#application-form"]:hover {
         <img src="img/hero%20image.jpeg" alt="Amit More">
     </div>
 </main>
+<nav class="mobile-home-nav" aria-label="Home section navigation" data-mobile-screen="home">
+    <a href="#about">About Me</a>
+    <a href="#achievements">Achievement</a>
+    <a href="#my-work">My Work</a>
+    <a href="#application-form">Application</a>
+    <a href="#contact-information">Contact Info</a>
+</nav>
 <div class="filmstrip" aria-hidden="true"></div>
 <!-- About section: shows production details and the short introduction panel. -->
-<section class="about-section" id="about" aria-labelledby="journey-title">
+<section class="about-section" id="about" aria-labelledby="journey-title" data-mobile-screen="about">
     <div class="journey-info">
         <div class="journey-frame">
             <h2 id="journey-title" class="visually-hidden">My Journey</h2>
@@ -756,7 +810,7 @@ nav a[href="#application-form"]:hover {
 </section>
 <!-- Story section: contains the longer biography and related image. -->
 <section class="story-placeholder" id="story"
-         aria-labelledby="story-title" hidden>
+         aria-labelledby="story-title" data-mobile-screen="about" hidden>
     <div class="story-content">
         <div class="story-aside">
             <h2 id="story-title">Story</h2>
@@ -832,7 +886,7 @@ For him, cinema is much more than a profession. It is a medium of expression, a 
     </div>
 </section>
 <!-- Achievements section: displays award images and their descriptions. -->
-<section class="achievements-section" id="achievements" aria-label="Achievements">
+<section class="achievements-section" id="achievements" aria-label="Achievements" data-mobile-screen="achievements">
     <div class="awards-list">
         <article class="award-entry">
             <div class="award-image-frame"><img src="img/film%20image.jpeg" alt="Film award recognition"></div>
@@ -858,7 +912,7 @@ For him, cinema is much more than a profession. It is a medium of expression, a 
     </div>
 </section>
 <!-- Work section: links film thumbnails to their videos. -->
-<section class="work-section" id="my-work" aria-labelledby="work-heading">
+<section class="work-section" id="my-work" aria-labelledby="work-heading" data-mobile-screen="work">
     <div class="work-content">
         <h2 class="work-heading" id="work-heading">SHORT FILMS &amp; SERIES</h2>
         <div class="work-divider" aria-hidden="true"></div>
@@ -900,7 +954,7 @@ For him, cinema is much more than a profession. It is a medium of expression, a 
 </section>
 
 <!-- Application section: introduces the acting application form. -->
-<section class="application-section" id="application-form" aria-labelledby="application-title">
+<section class="application-section" id="application-form" aria-labelledby="application-title" data-mobile-screen="application">
     <div class="application-card">
         <div class="application-heading">
             <h2 id="application-title"><span aria-hidden="true">✦</span> ACTING CLASSES</h2>
@@ -954,7 +1008,7 @@ For him, cinema is much more than a profession. It is a medium of expression, a 
 </section>
 <div class="filmstrip" aria-hidden="true"></div>
 <!-- Contact section: provides social links and contact information. -->
-<section class="contact-section" id="contact-information" aria-labelledby="contact-title">
+<section class="contact-section" id="contact-information" aria-labelledby="contact-title" data-mobile-screen="contact">
     <div class="contact-card">
         <h2 class="contact-title" id="contact-title">GET IN TOUCH</h2>
         <p class="contact-subtitle">Know more... Connect through a direct DM.</p>
@@ -1096,6 +1150,118 @@ For him, cinema is much more than a profession. It is a medium of expression, a 
     toggle.addEventListener('click', () => setOpen(!header.classList.contains('menu-open')));
     header.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+<script>
+(() => {
+    const mobileQuery = window.matchMedia('(max-width: 860px)');
+    const root = document.documentElement;
+    const backButton = document.querySelector('.mobile-view-back');
+    const homeUrl = window.location.pathname + window.location.search;
+    const views = {
+        about: document.getElementById('about'),
+        achievements: document.getElementById('achievements'),
+        work: document.getElementById('my-work'),
+        application: document.getElementById('application-form'),
+        contact: document.getElementById('contact-information')
+    };
+    const viewByHash = {
+        '#about': 'about',
+        '#achievements': 'achievements',
+        '#my-work': 'work',
+        '#application-form': 'application',
+        '#contact-information': 'contact'
+    };
+
+    const closeMenu = () => {
+        const header = document.querySelector('header');
+        header.classList.remove('menu-open');
+        header.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false');
+    };
+
+    const showView = (view) => {
+        root.dataset.mobileView = view;
+        backButton.hidden = view === 'home';
+        closeMenu();
+
+        if (view !== 'home' && views[view]) {
+            backButton.dataset.mobileScreen = view;
+            views[view].before(backButton);
+        } else {
+            backButton.removeAttribute('data-mobile-screen');
+        }
+
+        window.scrollTo(0, 0);
+    };
+
+    if (mobileQuery.matches) {
+        root.dataset.mobileApp = 'true';
+        root.dataset.mobileView = 'home';
+        window.history.replaceState({ mobilePortfolioView: 'home' }, '', homeUrl);
+    }
+
+    document.querySelectorAll('#site-nav a, .mobile-home-nav a').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            if (!mobileQuery.matches) return;
+            const view = viewByHash[link.getAttribute('href')];
+            if (!view) return;
+
+            event.preventDefault();
+            const currentView = root.dataset.mobileView || 'home';
+            const state = { mobilePortfolioView: view };
+            const url = homeUrl + '#mobile-' + view;
+
+            if (currentView === 'home') {
+                window.history.pushState(state, '', url);
+            } else if (currentView !== view) {
+                window.history.replaceState(state, '', url);
+            }
+
+            showView(view);
+        });
+    });
+
+    document.querySelector('.story-return').addEventListener('click', (event) => {
+        if (!mobileQuery.matches) return;
+        event.preventDefault();
+        document.getElementById('about').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    backButton.addEventListener('click', () => {
+        if (window.history.state && window.history.state.mobilePortfolioView) {
+            window.history.back();
+        } else {
+            window.history.replaceState({ mobilePortfolioView: 'home' }, '', homeUrl);
+            showView('home');
+        }
+    });
+
+    window.addEventListener('popstate', (event) => {
+        if (!mobileQuery.matches) return;
+        showView(views[event.state && event.state.mobilePortfolioView] ? event.state.mobilePortfolioView : 'home');
+    });
+
+    const handleBreakpointChange = (event) => {
+        if (event.matches) {
+            root.dataset.mobileApp = 'true';
+            window.history.replaceState({ mobilePortfolioView: 'home' }, '', homeUrl);
+            showView('home');
+        } else {
+            delete root.dataset.mobileApp;
+            delete root.dataset.mobileView;
+            backButton.hidden = true;
+            backButton.removeAttribute('data-mobile-screen');
+            closeMenu();
+            window.history.replaceState(null, '', homeUrl);
+            window.scrollTo(0, 0);
+        }
+    };
+
+    if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', handleBreakpointChange);
+    } else {
+        mobileQuery.addListener(handleBreakpointChange);
+    }
 })();
 </script>
 <script>
